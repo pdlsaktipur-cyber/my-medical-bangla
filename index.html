@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0B5ED7" id="themeColor">
-<meta name="description" content="My Medical বাংলা - ফার্মেসি ম্যানেজমেন্ট অ্যাপ">
+<meta name="description" content="My Medical Pharmacy Pro - ফার্মেসি ম্যানেজমেন্ট অ্যাপ">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="My Medical বাংলা">
-<meta name="application-name" content="My Medical বাংলা">
+<meta name="apple-mobile-web-app-title" content="My Medical">
+<meta name="application-name" content="My Medical">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -51,7 +51,7 @@
 })();
 </script>
 
-<title>My Medical বাংলা</title>
+<title>My Medical Pharmacy Pro</title>
 <!-- JsBarcode — Code-128 barcode generator -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <!-- jsQR — barcode/QR scanner (works on all Android Chrome) -->
@@ -78,14 +78,13 @@
 :root{--P:#0B5ED7;--P2:#1a6fe8;--PD:#0845a8;--PL:#e8f1fd;--PLL:#f0f6ff;--RED:#DC3545;--REDL:#fff0f1;--GRN:#198754;--GRNL:#edf7f2;--ORG:#e67e00;--ORGL:#fff8ee;--BG:#f2f5fb;--CARD:#fff;--TX:#0d1b2a;--TXM:#3d5068;--TXL:#7a92a8;--BD:#dde6f0;--SH:0 2px 12px rgba(11,94,215,.10);--R:14px;--R2:10px;--NAV:65px;--HEAD:58px;}
 [data-theme=dark]{--BG:#0d1117;--CARD:#161b22;--TX:#e6edf3;--TXM:#8b949e;--TXL:#6e7681;--BD:#30363d;--PL:#1a2744;--PLL:#111827;--GRNL:#0d2818;--REDL:#2d1117;--ORGL:#2d1f0a;--SH:0 2px 12px rgba(0,0,0,.4);}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(--TX);min-height:100vh;overflow-x:hidden;font-size:14px;transition:background .3s;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}input,textarea,select{-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;user-select:text!important;}
+body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(--TX);min-height:100vh;overflow-x:hidden;font-size:14px;transition:background .3s;}
 /* HEADER */
 .hd{background:linear-gradient(120deg,#0a3fa8 0%,#1565e8 40%,#2979f5 70%,#1e40af 100%);height:80px;display:flex;align-items:center;padding:0 14px;position:sticky;top:0;z-index:200;box-shadow:0 4px 20px rgba(11,94,215,.45),0 1px 0 rgba(255,255,255,.10) inset;}
 .hd-logo{display:flex;align-items:center;gap:12px;flex:1;min-width:0;margin-right:10px;}
 .hd-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.hd-txt{min-width:0;overflow:hidden;}
-.hd-txt .t1{font-family:'Poppins',sans-serif;font-size:16px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hd-txt .t2{font-size:10px;color:rgba(255,255,255,.80);margin-top:2px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hd-txt .t1{font-family:'Poppins',sans-serif;font-size:16px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;}
+.hd-txt .t2{font-size:10px;color:rgba(255,255,255,.80);margin-top:2px;font-weight:500;white-space:nowrap;}
 .hd-r{margin-left:auto;display:flex;align-items:center;gap:9px;flex-shrink:0;}
 .hd-r .tm{font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:#fff;}
 .hd-r .dt{font-size:9.5px;color:rgba(255,255,255,.75);}
@@ -266,6 +265,19 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
 .ptype-btn:active{transform:scale(.97);}
 .active-type{border-color:var(--P)!important;background:var(--PLL)!important;color:var(--P)!important;font-weight:700!important;}
 </style>
+<style>
+/* Dark mode fixes for inline white cards */
+[data-theme=dark] #pg-dash > div[style*="background:#fff"],
+[data-theme=dark] #pg-dash > div[style*="background: #fff"]{background:var(--CARD)!important;border-color:var(--BD)!important;}
+.margin-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;}
+</style>
+<style>
+#bGst option{color:#0d1b2a;background:#fff;}
+body.staff #nb-dash2,body.staff .bnav .nb:last-child,body.staff #expCard,body.staff #pMarginInfo,body.staff [onclick*="goP('rep'"]{display:none!important;}
+#lockOv{position:fixed;inset:0;background:linear-gradient(135deg,#0a3fa8,#2979f5);z-index:30000;display:flex;align-items:center;justify-content:center;padding:24px;}
+#lockOv .lk{background:var(--CARD);border-radius:18px;padding:22px;width:100%;max-width:320px;text-align:center;}
+#lockOv input{text-align:center;letter-spacing:10px;font-size:22px;}
+</style>
 </head>
 <body>
 <!-- PWA INSTALL BANNER -->
@@ -273,7 +285,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   <div style="display:flex;align-items:center;gap:11px;">
     <div style="width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">💊</div>
     <div style="flex:1;">
-      <div style="font-size:13px;font-weight:700;">My Medical বাংলা Install করুন</div>
+      <div style="font-size:13px;font-weight:700;">My Medical Pro Install করুন</div>
       <div style="font-size:10.5px;opacity:.85;margin-top:2px;">Home Screen-এ যোগ করুন — App-এর মতো চলবে!</div>
     </div>
     <button onclick="installPWA()" style="background:#fff;color:#0B5ED7;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">📲 Install</button>
@@ -325,7 +337,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <div style="display:flex;justify-content:space-between;align-items:flex-start;">
       <div>
         <div style="font-size:11px;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:3px;">আজকের বিক্রয়</div>
-        <div style="font-family:'Poppins',sans-serif;font-size:34px;font-weight:800;color:#fff;line-height:1;" id="st1">₹0</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:34px;font-weight:800;color:#fff;line-height:1;" id="st1"><span class="cur">₹</span>0</div>
         <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
           <span style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:10.5px;color:#fff;font-weight:600;">💊 <span id="st0">0</span> পণ্য</span>
           <span style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:10.5px;color:#fff;font-weight:600;">⚠️ <span id="st2">0</span> কম স্টক</span>
@@ -348,16 +360,16 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
 
   <!-- ══ STOCK VALUE ROW ══ -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
-    <div onclick="goP('rep',document.querySelectorAll('.nb')[5])" style="cursor:pointer;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(16,185,129,.18);position:relative;overflow:hidden;">
+    <div onclick="goP('rep',document.getElementById('nb-dash2'))" style="cursor:pointer;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(16,185,129,.18);position:relative;overflow:hidden;">
       <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💹</div>
       <div style="font-size:9.5px;color:#065f46;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">ক্রয়মূল্য</div>
-      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#064e3b;" id="stPu">₹0</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#064e3b;" id="stPu"><span class="cur">₹</span>0</div>
       <div style="font-size:9.5px;color:#059669;margin-top:2px;font-weight:600;">মোট স্টক মূল্য</div>
     </div>
-    <div onclick="goP('rep',document.querySelectorAll('.nb')[5])" style="cursor:pointer;background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(139,92,246,.18);position:relative;overflow:hidden;">
+    <div onclick="goP('rep',document.getElementById('nb-dash2'))" style="cursor:pointer;background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(139,92,246,.18);position:relative;overflow:hidden;">
       <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💎</div>
       <div style="font-size:9.5px;color:#4c1d95;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">বিক্রয়মূল্য</div>
-      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#3b0764;" id="stSe">₹0</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#3b0764;" id="stSe"><span class="cur">₹</span>0</div>
       <div style="font-size:9.5px;color:#7c3aed;margin-top:2px;font-weight:600;">সম্ভাব্য আয়</div>
     </div>
   </div>
@@ -415,7 +427,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <div style="display:grid;grid-template-columns:2fr 1fr 1fr 36px;gap:5px;margin-bottom:8px;">
       <input class="fi" id="todayOrdItem" placeholder="Items নাম..." style="font-size:11.5px;padding:7px 8px;border-radius:10px;">
       <input class="fi" id="todayOrdQty" type="number" placeholder="Qty" min="1" style="font-size:12px;padding:7px 6px;text-align:center;border-radius:10px;">
-      <input class="fi" id="todayOrdMrp" type="number" placeholder="MRP ₹" min="0" style="font-size:12px;padding:7px 6px;text-align:center;border-radius:10px;">
+      <input class="fi" id="todayOrdMrp" type="number" placeholder="MRP" min="0" style="font-size:12px;padding:7px 6px;text-align:center;border-radius:10px;">
       <button onclick="addTodayOrder()" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:10px;font-size:20px;cursor:pointer;font-weight:800;display:flex;align-items:center;justify-content:center;">+</button>
     </div>
     <select class="fs" id="todayOrdType" style="font-size:11.5px;padding:6px 8px;width:100%;border-radius:10px;margin-bottom:8px;">
@@ -431,9 +443,9 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <div id="todayOrdList"></div>
     <div id="todayOrdTotal" style="display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-radius:10px;padding:9px 12px;margin-top:6px;justify-content:space-between;align-items:center;border:1.5px solid #fcd34d;">
       <span style="font-size:12px;font-weight:700;color:#d97706;">💰 Total MRP</span>
-      <span style="font-size:17px;font-weight:800;color:#d97706;font-family:'Poppins',sans-serif;" id="todayOrdTotalVal">₹0</span>
+      <span style="font-size:17px;font-weight:800;color:#d97706;font-family:'Poppins',sans-serif;" id="todayOrdTotalVal"><span class="cur">₹</span>0</span>
     </div>
-    <div id="dRem" style="display:none;"></div>
+    <div id="dRem"></div>
   </div>
 
   <!-- ══ RECENT ACTIVITY ══ -->
@@ -506,12 +518,13 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;">
     <button class="btn btn-p" onclick="openAdd()">+ Add Items</button>
     <button class="btn btn-ghost" onclick="openP('importMo')">📂 Import</button>
-    <button class="btn btn-ghost" onclick="openP('scanner')">📷 কোড স্ক্যান</button>
+    <button class="btn btn-ghost" onclick="openP('scanner');startScan()">📷 কোড স্ক্যান</button>
     <button class="btn" style="background:var(--GRNL);color:var(--GRN);" onclick="exportPDF()">📄 PDF Export</button>
+    <button class="btn" style="background:var(--ORGL);color:var(--ORG);" onclick="openExpiry(90)">⏰ Expiry</button>
     <button class="btn" style="background:#d1fae5;color:#059669;grid-column:span 2;" onclick="openBulkStockDirect()">📦 Bulk Stock Update</button>
   </div>
   <!-- Select Mode Toolbar -->
-  <div id="invSelectBar" style="display:none;background:#fee2e2;border-radius:10px;padding:8px 10px;margin-bottom:8px;flex-direction:column;gap:7px;">
+  <div id="invSelectBar" style="display:none;background:#fee2e2;border-radius:10px;padding:8px 10px;margin-bottom:8px;display:none;flex-direction:column;gap:7px;">
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <span id="invSelCount" style="font-size:12px;font-weight:700;color:#dc2626;">০ টি নির্বাচিত</span>
       <button onclick="invCancelSelect()" style="background:#fff;color:#6b7280;border:1px solid #d1d5db;border-radius:7px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;">✕ বাতিল</button>
@@ -562,8 +575,8 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
       <select class="fs" id="bProd" onchange="onBProd()"><option value="">-- পণ্য --</option></select>
     </div>
     <div class="fr3">
-      <div class="fg"><label class="fl">পরিমাণ</label><input class="fi" type="number" id="bQty" value="1" min="1"></div>
-      <div class="fg"><label class="fl">দাম ₹</label><input class="fi" type="number" id="bPr" placeholder="0"></div>
+      <div class="fg"><label class="fl">পরিমাণ</label><input class="fi" type="number" id="bQty" value="1" min="0" step="any"></div>
+      <div class="fg"><label class="fl">দাম <span class="cur">₹</span></label><input class="fi" type="number" id="bPr" placeholder="0"></div>
       <div class="fg" style="display:flex;align-items:flex-end;"><button class="btn btn-p" onclick="addBI()" style="padding:9px;">✚ যোগ</button></div>
     </div>
   </div>
@@ -574,8 +587,8 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <div id="bItems"><div class="empty"><div class="eic">🛒</div><p>কোনো আইটেম নেই</p></div></div>
     <div id="bTotBox" style="display:none;">
       <div class="bltot">
-        <div class="blr"><span>উপমোট</span><span id="bSub">₹0</span></div>
-        <div class="fg" style="margin:7px 0 3px;"><label class="fl" style="color:rgba(255,255,255,.8);">ছাড় ₹</label>
+        <div class="blr"><span>উপমোট</span><span id="bSub"><span class="cur">₹</span>0</span></div>
+        <div class="fg" style="margin:7px 0 3px;"><label class="fl" style="color:rgba(255,255,255,.8);">ছাড় <span class="cur">₹</span></label>
           <input class="fi" type="number" id="bDisc" value="0" oninput="calcBT()" style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff;"></div>
         <div style="display:flex;align-items:center;gap:8px;margin:5px 0;">
           <label style="color:rgba(255,255,255,.8);font-size:11px;font-weight:600;white-space:nowrap;">GST %</label>
@@ -587,8 +600,8 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
             <option value="28">২৮% GST</option>
           </select>
         </div>
-        <div class="blr" id="bGstRow" style="display:none;"><span>GST</span><span id="bGstAmt">₹0</span></div>
-        <div class="blr main"><span>💰 মোট পরিশোধ</span><span id="bFin">₹0</span></div>
+        <div class="blr" id="bGstRow" style="display:none;"><span>GST</span><span id="bGstAmt"><span class="cur">₹</span>0</span></div>
+        <div class="blr main"><span>💰 মোট পরিশোধ</span><span id="bFin"><span class="cur">₹</span>0</span></div>
       </div>
       <!-- Payment -->
       <div class="card" style="margin-top:8px;padding:10px;">
@@ -635,7 +648,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
       <button onclick="openAddDueModal()" style="background:var(--RED);color:#fff;border:none;border-radius:8px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">+ বাকি যোগ</button>
     </div>
     <div style="background:linear-gradient(135deg,#dc2626,#b91c1c);border-radius:12px;padding:12px 14px;margin-bottom:10px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
-      <div><div style="font-size:10px;opacity:.8;">মোট বকেয়া</div><div id="dueTotalAmt" style="font-size:22px;font-weight:800;font-family:Poppins,sans-serif;">₹0</div></div>
+      <div><div style="font-size:10px;opacity:.8;">মোট বকেয়া</div><div id="dueTotalAmt" style="font-size:22px;font-weight:800;font-family:Poppins,sans-serif;"><span class="cur">₹</span>0</div></div>
       <div style="text-align:right;"><div style="font-size:10px;opacity:.8;">মোট কাস্টমার</div><div id="dueTotalCount" style="font-size:18px;font-weight:700;font-family:Poppins,sans-serif;">0</div></div>
     </div>
     <div id="dueList" class="last-item"></div>
@@ -808,7 +821,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <div class="ct" style="color:#059669;">🏪 দোকানের তথ্য (Bill-এ দেখাবে)</div>
     <div class="fg">
       <label class="fl">দোকানের নাম *</label>
-      <input class="fi" id="shopNameInp" placeholder="যেমন: My Medical বাংলা" oninput="saveShopInfo()" style="font-weight:700;font-size:14px;">
+      <input class="fi" id="shopNameInp" placeholder="যেমন: My Medical Pharmacy" oninput="saveShopInfo()" style="font-weight:700;font-size:14px;">
     </div>
     <div class="fg">
       <label class="fl">ঠিকানা (লাইন ১)</label>
@@ -838,7 +851,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
       <button onclick="saveApiKey()" style="background:var(--P);color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;">💾 সেভ করুন</button>
-      <button onclick="clearApiKey()" style="background:var(--REDL);color:var(--RED);border:1px solid var(--RED);border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;">🗑 Delete</button>
+      <button onclick="clearApiKey()" style="background:var(--REDL);color:var(--RED);border:1px solid var(--RED);border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;">🗑 Delite</button>
     </div>
     <div id="apiKeyStatus" style="display:none;font-size:11px;font-weight:600;margin-top:8px;padding:6px 10px;border-radius:7px;"></div>
 
@@ -1142,7 +1155,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
     <!-- Shop name for receipt -->
     <div class="fg" style="margin-bottom:10px;">
       <label class="fl">Receipt-এ দোকানের নাম</label>
-      <input class="fi" id="btShopName" placeholder="My Medical বাংলা" oninput="localStorage.setItem('btShopName',this.value)">
+      <input class="fi" id="btShopName" placeholder="My Medical Pharmacy" oninput="localStorage.setItem('btShopName',this.value)">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
       <button onclick="btConnect()" style="background:#0891b2;color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">🔍 Printer খুঁজুন</button>
@@ -1159,7 +1172,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   
   <div class="card" style="border:1.5px solid #ede9fe;background:linear-gradient(135deg,#faf5ff,#ede9fe);">
     <div class="ct" style="color:#7c3aed;">&#x1F4D6; ব্যবহার নির্দেশিকা</div>
-    <p style="font-size:12px;color:var(--TXL);margin-bottom:10px;">My Medical বাংলা অ্যাপের সম্পূর্ণ ব্যবহার গাইড — সব ফিচার, অপশন ও কাজের বিস্তারিত বাংলায়</p>
+    <p style="font-size:12px;color:var(--TXL);margin-bottom:10px;">My Medical অ্যাপের সম্পূর্ণ ব্যবহার গাইড — সব ফিচার, অপশন ও কাজের বিস্তারিত বাংলায়</p>
     <button onclick="openHelpBook()" style="width:100%;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;">&#x1F4D6; ডিজিটাল গাইড বই খুলুন</button>
   </div>
 
@@ -1233,11 +1246,11 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
 <nav class="bnav">
   <button class="nb on" id="nb-dash" onclick="goP('dash',this)"><span class="ic-wrap"><span class="ic">🏠</span></span><span class="nb-lbl">হোম</span></button>
   <button class="nb" id="nb-dash2" onclick="goP('dash2',this)"><span class="ic-wrap"><span class="ic">📊</span></span><span class="nb-lbl">বিক্রয়</span></button>
-  <button class="nb" id="nb-inv" onclick="goP('inv',this)"><span class="ic-wrap"><span class="ic">📦</span></span><span class="nb-lbl">স্টক</span></button>
-  <button class="nb" id="nb-bill" onclick="goP('bill',this)"><span class="ic-wrap"><span class="ic">🧾</span></span><span class="nb-lbl">বিলিং</span></button>
-  <button class="nb" id="nb-cust" onclick="goP('cust',this)"><span class="ic-wrap"><span class="ic">👥</span></span><span class="nb-lbl">কাস্টমার</span><span class="bdg" id="rBdg">0</span></button>
-  <button class="nb" id="nb-disease" onclick="goP('disease',this)"><span class="ic-wrap"><span class="ic">🩺</span></span><span class="nb-lbl">রোগ</span></button>
-  <button class="nb" id="nb-set" onclick="goP('set',this)"><span class="ic-wrap"><span class="ic">⚙️</span></span><span class="nb-lbl">সেটিং</span></button>
+  <button class="nb" onclick="goP('inv',this)"><span class="ic-wrap"><span class="ic">📦</span></span><span class="nb-lbl">স্টক</span></button>
+  <button class="nb" onclick="goP('bill',this)"><span class="ic-wrap"><span class="ic">🧾</span></span><span class="nb-lbl">বিলিং</span></button>
+  <button class="nb" onclick="goP('cust',this)"><span class="ic-wrap"><span class="ic">👥</span></span><span class="nb-lbl">কাস্টমার</span><span class="bdg" id="rBdg">0</span></button>
+  <button class="nb" onclick="goP('disease',this)"><span class="ic-wrap"><span class="ic">🩺</span></span><span class="nb-lbl">রোগ</span></button>
+  <button class="nb" onclick="goP('set',this)"><span class="ic-wrap"><span class="ic">⚙️</span></span><span class="nb-lbl">সেটিং</span></button>
 </nav>
 
 <!-- CALCULATOR MODAL -->
@@ -1372,7 +1385,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   <div class="sep">📋 মূল তথ্য</div>
   <div class="fg"><label class="fl">পণ্যের নাম *</label>
     <div style="display:flex;gap:7px;">
-      <input class="fi" id="pN" placeholder="ওষুধের নাম" style="flex:1;" oninput="checkDupName()" onfocus="checkDupName()" onblur="setTimeout(function(){document.getElementById('pNSuggest').style.display='none';},180)" autocomplete="off">
+      <input class="fi" id="pN" placeholder="ওষুধের নাম" style="flex:1;" oninput="checkDupName()" onfocus="checkDupName()" onblur="setTimeout(hideDupSuggest,180)" autocomplete="off">
       <button onclick="startVoiceAdd()" style="background:var(--ORGL);color:var(--ORG);border:1.5px solid var(--ORG);border-radius:8px;padding:0 11px;font-size:18px;cursor:pointer;height:40px;display:flex;align-items:center;justify-content:center;" title="Voice দিয়ে পণ্য যোগ করুন">🎤</button>
       <button onclick="autoFillMed(true)" id="aiFillBtn" style="background:linear-gradient(135deg,var(--P),var(--P2));color:#fff;border:none;border-radius:8px;padding:0 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(11,94,215,.3);height:40px;" title="AI দিয়ে পূরণ করুন"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
   <circle cx="11" cy="11" r="10" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
@@ -1387,7 +1400,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
 </svg>
 <span style="font-size:12px;font-weight:700;letter-spacing:.3px;">AI Fill</span></button>
     </div>
-    <div id="pNSuggest" style="display:none;margin-top:5px;background:var(--CARD);border:1.5px solid var(--BD);border-radius:10px;max-height:180px;overflow-y:auto;box-shadow:var(--SH);"></div>
+    <div id="pNSuggest" style="display:none;margin-top:5px;background:var(--CARD);border:1.5px solid var(--BD);border-radius:8px;overflow:hidden;"></div>
     <div id="autoFillStatus" style="font-size:11px;font-weight:600;color:var(--P);margin-top:5px;display:none;padding:6px 10px;background:var(--PLL);border-radius:7px;border-left:3px solid var(--P);">⏳ তথ্য খোঁজা হচ্ছে...</div>
   </div>
   <!-- Product Type -->
@@ -1401,16 +1414,19 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   <div class="fg"><label class="fl">💊 Dose (প্রাপ্তবয়স্ক)</label><input class="fi" id="pDoseA" placeholder="যেমন: ১ টি করে দিনে ৩ বার, খাবার পরে"></div>
   <div class="fg"><label class="fl">👶 Dose (শিশু)</label><input class="fi" id="pDoseC" placeholder="যেমন: ½ টি করে দিনে ২ বার বা ডাক্তারের পরামর্শ"></div></div>
   <div class="sep">📦 স্টক</div>
-  <div class="fr"><div class="fg"><label class="fl">পরিমাণ *</label><input class="fi" type="number" id="pQt" placeholder="0" min="0"></div>
-  <div id="fg-reorder" class="fg"><label class="fl">রি-অর্ডার লেভেল</label><input class="fi" type="number" id="pRo" placeholder="10"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">পরিমাণ *</label><input class="fi" type="number" id="pQt" placeholder="0" min="0" step="any"></div>
+  <div id="fg-reorder" class="fg"><label class="fl">রি-অর্ডার লেভেল</label><input class="fi" type="number" id="pRo" placeholder="10" step="any"></div></div>
+  <div class="fg"><label class="fl">Unit</label><select class="fs" id="pUnit"><option value="pcs">pcs</option></select></div>
   <div class="sep">💰 মূল্য</div>
-  <div class="fr3"><div class="fg"><label class="fl">ক্রয় ₹</label><input class="fi" type="number" id="pPu" placeholder="0"></div>
-  <div class="fg"><label class="fl">বিক্রয় ₹</label><input class="fi" type="number" id="pSe" placeholder="0"></div>
-  <div id="fg-mrp" class="fg"><label class="fl">MRP ₹</label><input class="fi" type="number" id="pMr" placeholder="0"></div></div>
+  <div class="fr3"><div class="fg"><label class="fl">ক্রয় <span class="cur">₹</span></label><input class="fi" type="number" id="pPu" placeholder="0"></div>
+  <div class="fg"><label class="fl">বিক্রয় <span class="cur">₹</span></label><input class="fi" type="number" id="pSe" placeholder="0"></div>
+  <div id="fg-mrp" class="fg"><label class="fl">MRP <span class="cur">₹</span></label><input class="fi" type="number" id="pMr" placeholder="0"></div></div>
+  <div id="pMarginInfo" style="margin-bottom:6px;"></div>
   <div id="fg-batch"><div class="sep">📅 তারিখ ও Batch</div>
   <div class="fg"><label class="fl">🔢 Batch Number</label>
     <input class="fi" id="pBatch" placeholder="যেমন: BN2025001 / Lot-123" style="font-family:'Poppins',sans-serif;letter-spacing:.5px;">
   </div>
+  <div id="pBatchList"></div>
   <div class="fr"><div class="fg"><label class="fl">MFD</label><input class="fi" type="month" id="pMf"></div>
   <div class="fg"><label class="fl">Expiry *</label><input class="fi" type="month" id="pEx"></div></div></div>
   <div id="fg-image"><div class="sep">🖼️ ছবি ও Photo Auto-Fill</div>
@@ -1448,6 +1464,7 @@ body{font-family:'Noto Sans Bengali',sans-serif;background:var(--BG);color:var(-
   <div class="mh"><div class="mt">🛒 স্টক শেষ — Order দিন</div><button class="mcl" onclick="closeP('oosOrder')">✕</button></div>
   <div class="al d" style="margin-bottom:12px;"><span>❌</span><div><b id="oosName"></b> — স্টক শেষ হয়ে গেছে!</div></div>
   <input type="hidden" id="oosId">
+  <div id="oosSubs"></div>
   <div class="fg"><label class="fl">কতটি Order করবেন?</label><input class="fi" type="number" id="oosQty" value="10" min="1"></div>
   <div class="fg"><label class="fl">সরবরাহকারীর নাম (ঐচ্ছিক)</label><input class="fi" id="oosSup" placeholder="সাপ্লায়ারের নাম"></div>
   <div class="fg"><label class="fl">নোট (ঐচ্ছিক)</label><input class="fi" id="oosNote" placeholder="বিশেষ নির্দেশনা..."></div>
@@ -1783,10 +1800,12 @@ function hbShow(n){
 <div class="mo" id="mo-purMo"><div class="md">
   <div class="mh"><div class="mt">📥 স্টক ক্রয়</div><button class="mcl" onclick="closeP('purMo')">✕</button></div>
   <div class="fg"><label class="fl">পণ্য *</label><select class="fs" id="purProd"><option value="">-- পণ্য --</option></select></div>
-  <div class="fr"><div class="fg"><label class="fl">পরিমাণ *</label><input class="fi" type="number" id="purQt" placeholder="0" min="1"></div>
-  <div class="fg"><label class="fl">ক্রয় মূল্য ₹</label><input class="fi" type="number" id="purPr" placeholder="0"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">পরিমাণ *</label><input class="fi" type="number" id="purQt" placeholder="0" min="0" step="any"></div>
+  <div class="fg"><label class="fl">ক্রয় মূল্য <span class="cur">₹</span></label><input class="fi" type="number" id="purPr" placeholder="0"></div></div>
   <div class="fr"><div class="fg"><label class="fl">সরবরাহকারী</label><input class="fi" id="purSup" placeholder="নাম"></div>
   <div class="fg"><label class="fl">তারিখ</label><input class="fi" type="date" id="purDt"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Batch no.</label><input class="fi" id="purBatch" placeholder="e.g. BN2025001"></div>
+  <div class="fg"><label class="fl">Expiry</label><input class="fi" type="month" id="purEx"></div></div>
   <button class="btn btn-p" onclick="savePur()">✅ ক্রয় সংরক্ষণ</button>
 </div></div>
 
@@ -1846,7 +1865,7 @@ function hbShow(n){
   <div class="mh"><div class="mt">⏰ রিমাইন্ডার</div><button class="mcl" onclick="closeP('editRem')">✕</button></div>
   <input type="hidden" id="remCId">
   <div class="fg"><label class="fl">তারিখ</label><input class="fi" type="date" id="remDt"></div>
-  <div class="fg"><label class="fl">কারণ</label><input class="fi" id="remNote" placeholder="রিমাইন্ডারের কারণ..."></div>
+  <div class="fg"><label class="fl">নোট</label><input class="fi" id="remNote" placeholder="রিমাইন্ডারের কারণ..."></div>
   <button class="btn btn-p" onclick="saveRem()">💾 সংরক্ষণ</button>
 </div></div>
 
@@ -1858,7 +1877,7 @@ function hbShow(n){
   <div class="fg"><label class="fl">কাস্টমারের নাম *</label><input class="fi" id="dueN" placeholder="নাম লিখুন..."></div>
   <div class="fg"><label class="fl">📞 মোবাইল নম্বর *</label><input class="fi" id="dueP" type="tel" placeholder="যেমন: 9876543210"></div>
   <div class="fg"><label class="fl">📍 ঠিকানা</label><input class="fi" id="dueA" placeholder="গ্রাম, এলাকা..."></div>
-  <div class="fg"><label class="fl">💰 বাকির পরিমাণ (₹) *</label><input class="fi" id="dueAmt" type="number" min="0" placeholder="0"></div>
+  <div class="fg"><label class="fl">💰 বাকির পরিমাণ (<span class="cur">₹</span>) *</label><input class="fi" id="dueAmt" type="number" min="0" placeholder="0"></div>
   <div class="fg"><label class="fl">📋 কারণ / বিবরণ</label><input class="fi" id="dueNote" placeholder="কী কারণে বাকি..."></div>
   <div class="fg"><label class="fl">📅 তারিখ</label><input class="fi" type="date" id="dueDt"></div>
   <button class="btn btn-p" onclick="saveDueEntry()">💾 সংরক্ষণ করুন</button>
@@ -1876,9 +1895,9 @@ function hbShow(n){
   <input type="hidden" id="payDueId">
   <div style="background:var(--REDL);border-radius:10px;padding:10px 12px;margin-bottom:12px;border-left:4px solid var(--RED);">
     <div style="font-size:11px;color:var(--TXM);">বর্তমান বাকি</div>
-    <div id="payDueBalance" style="font-size:20px;font-weight:800;color:var(--RED);font-family:Poppins,sans-serif;">₹0</div>
+    <div id="payDueBalance" style="font-size:20px;font-weight:800;color:var(--RED);font-family:Poppins,sans-serif;"><span class="cur">₹</span>0</div>
   </div>
-  <div class="fg"><label class="fl">💵 জমার পরিমাণ (₹) *</label><input class="fi" id="payAmt" type="number" min="1" placeholder="0"></div>
+  <div class="fg"><label class="fl">💵 জমার পরিমাণ (<span class="cur">₹</span>) *</label><input class="fi" id="payAmt" type="number" min="1" placeholder="0"></div>
   <div class="fg"><label class="fl">📅 তারিখ</label><input class="fi" type="date" id="payDt"></div>
   <div class="fg"><label class="fl">📋 নোট</label><input class="fi" id="payNote" placeholder="যেমন: নগদ/bKash..."></div>
   <button class="btn btn-p" onclick="savePayment()">✅ জমা নিশ্চিত করুন</button>
@@ -1891,18 +1910,34 @@ function hbShow(n){
 // ════════════════════════════
 const KEY='mmp_v5';
 let D={};
+// ── Universal business helpers ──
+const BIZ_PRESETS={
+  pharmacy:{name:'Pharmacy',q:'medicine (Bangladesh)',icon:'💊',showMedical:true,varLabel:'Composition',units:['strip','tab','pcs','bottle','box','ml'],types:'TAB / SYP / CAP / INJ / CREAM'},
+  general:{name:'General / Grocery',q:'grocery',icon:'🏪',showMedical:false,varLabel:'Description / Pack',units:['pcs','kg','gm','litre','ml','packet','box','dozen'],types:'GROCERY / OIL / SPICE / SNACKS'},
+  garments:{name:'Clothing & Fashion',q:'clothing',icon:'👕',showMedical:false,varLabel:'Size / Color',units:['pcs','pair','set','meter','dozen'],types:'SHIRT / PANT / SAREE / SHOES'},
+  electronics:{name:'Electronics & Mobile',q:'electronics',icon:'📱',showMedical:false,varLabel:'Model / Warranty',units:['pcs','box','set','meter'],types:'MOBILE / CHARGER / CABLE / FAN'},
+  hardware:{name:'Hardware & Paint',q:'hardware',icon:'🔧',showMedical:false,varLabel:'Size / Grade',units:['pcs','kg','litre','feet','meter','box','packet'],types:'PIPE / PAINT / TOOL / WIRE'},
+  restaurant:{name:'Restaurant / Bakery',q:'food',icon:'🍔',showMedical:false,varLabel:'Ingredients / Plate',units:['plate','pcs','cup','kg','gm','litre','box'],types:'MEAL / SNACKS / DRINKS / CAKE'},
+  cosmetics:{name:'Cosmetics & Stationery',q:'cosmetics',icon:'✨',showMedical:false,varLabel:'Shade / Details',units:['pcs','box','dozen','packet','ml'],types:'CREAM / SOAP / PERFUME / PEN'}
+};
+// Default stays "pharmacy" so existing data and the Disease tab keep working
+function getBizType(){return localStorage.getItem('bizType')||'pharmacy';}
+function getBiz(){return BIZ_PRESETS[getBizType()]||BIZ_PRESETS.pharmacy;}
+function getCur(){return localStorage.getItem('shopCur')||'₹';}
+function _rndStock(){try{D.prods.forEach(function(p){p.qt=_rnd(p.qt);});}catch(e){}}
+function _rnd(n){return Math.round((parseFloat(n)||0)*1000)/1000;}
 function loadD(){
   try{
     var parsed=JSON.parse(localStorage.getItem(KEY)||'{}');
     D=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};
   }catch(e){D={};}
-  ['prods','custs','bills','purs','acts','dues'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
+  ['prods','custs','bills','purs','acts','dues','exps'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
 }
-function saveD(){localStorage.setItem(KEY,JSON.stringify(D));}
+function saveD(){_rndStock();try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){try{toast('⚠️ Storage full! Download a backup and remove large images');}catch(_){}}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
 // ── Shop Info helpers ──
-function getShopName(){return localStorage.getItem('shopName')||'My Medical বাংলা';}
+function getShopName(){return localStorage.getItem('shopName')||'My Medical Pharmacy';}
 function getShopAddr1(){return localStorage.getItem('shopAddr1')||'শক্তিপুর হাইস্কুল মোড়, বেসিক স্কুলের সামনে';}
 function getShopAddr2(){return localStorage.getItem('shopAddr2')||'শক্তিপুর, মুর্শিদাবাদ';}
 function getShopFullAddr(){var a1=getShopAddr1();var a2=getShopAddr2();if(a1&&a2)return a1+'<br>'+a2;return a1||a2;}
@@ -1942,7 +1977,7 @@ function seed(){
     {id:'B0001',dt:td,cn:'রহিম মিয়া',cp:'9876543210',it:[{pid:D.prods[2].id,n:'Metformin 500mg',qt:2,pr:8},{pid:D.prods[3].id,n:'Omeprazole 20mg',qt:1,pr:7}],sub:23,disc:0,tot:23,pay:'cash'},
   ];
   D.purs=[{id:uid(),dt:td,pn:'Paracetamol 500mg',qt:200,pr:3.5,tot:700,sup:'মেসার্স ABC ফার্মা'}];
-  D.acts=[{ic:'🚀',tx:'My Medical বাংলা শুরু হয়েছে',tm:'এইমাত্র'}];
+  D.acts=[{ic:'🚀',tx:'My Medical Pro শুরু হয়েছে',tm:'এইমাত্র'}];
   saveD();
 }
 
@@ -1988,44 +2023,13 @@ function applyDark(on){
 // ════════════════════════════
 // NAV
 // ════════════════════════════
-var navStack=['dash'];
-function renderPage(nm){
+function goP(nm,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+nm).classList.add('on');btn.classList.add('on');
   if(nm==='dash')renderDash();if(nm==='dash2')renderDash2();if(nm==='inv')renderInv();if(nm==='bill')popBillProds();
   if(nm==='cust')renderCust();if(nm==='rep')renderRep();if(nm==='disease'){try{renderDisHistory();}catch(e){}try{renderRxSaved();}catch(e){}}
 }
-function showPage(nm){
-  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  document.getElementById('pg-'+nm).classList.add('on');
-  var nb=document.getElementById('nb-'+nm);if(nb)nb.classList.add('on');
-  renderPage(nm);
-}
-function goP(nm,btn){
-  if(navStack[navStack.length-1]!==nm){
-    navStack.push(nm);
-    try{history.pushState({page:nm},'','');}catch(e){}
-  }
-  showPage(nm);
-}
-function goBack(){
-  if(navStack.length>1){
-    navStack.pop();
-    var prev=navStack[navStack.length-1];
-    showPage(prev);
-    try{history.back();}catch(e){}
-  }else{
-    showPage('dash');
-  }
-}
-window.addEventListener('popstate',function(e){
-  if(navStack.length>1){
-    navStack.pop();
-    showPage(navStack[navStack.length-1]);
-  }else{
-    showPage('dash');
-  }
-});
-try{history.replaceState({page:'dash'},'','');}catch(e){}
 
 // ════ QUICK BILL FUNCTIONS ════
 var qbAmounts = [];
@@ -2108,9 +2112,9 @@ function qbSaveBill(){
     };
     D.bills.push(bill);
     if(typeof saveD==='function'){saveD();renderDash();}
-    toast('✅ বিল সেভ হয়েছে! মোট: ৳'+total);
+    toast('✅ বিল সেভ হয়েছে! মোট: '+getCur()+total);
   } else {
-    toast('✅ মোট: ৳'+total);
+    toast('✅ মোট: '+getCur()+total);
   }
   closeP('quickBill');
 }
@@ -2123,7 +2127,7 @@ function qbPrint(){
   var now=new Date();
   var dateStr=now.toLocaleDateString('bn-IN',{day:'numeric',month:'long',year:'numeric'})+' '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
   var rows=qbAmounts.map(function(a,i){
-    return '<tr><td style="padding:5px 10px;font-size:13px;color:#7a92a8;">'+(i===0?'১':'+'+(i+1))+'</td><td style="padding:5px 10px;font-size:15px;font-weight:700;">৳ '+a+'</td></tr>';
+    return '<tr><td style="padding:5px 10px;font-size:13px;color:#7a92a8;">'+(i===0?'১':'+'+(i+1))+'</td><td style="padding:5px 10px;font-size:15px;font-weight:700;">'+getCur()+' '+a+'</td></tr>';
   }).join('');
   var html='<!DOCTYPE html><html><head><meta charset="UTF-8">'
     +''
@@ -2141,9 +2145,9 @@ function qbPrint(){
     +'<p class="sub">'+dateStr+'</p>'
     +'<table>'+rows+'</table>'
     +'<div class="dash"></div>'
-    +'<table><tr><td style="padding:7px 10px;font-size:14px;font-weight:700;">মোট</td><td style="padding:7px 10px;" class="tot">৳ '+total+'</td></tr></table>'
+    +'<table><tr><td style="padding:7px 10px;font-size:14px;font-weight:700;">মোট</td><td style="padding:7px 10px;" class="tot">'+getCur()+' '+total+'</td></tr></table>'
     +'<p class="foot">ধন্যবাদ! সুস্থ থাকুন 🙏</p>'
-    '</body></html>';
+    +'\n</body></html>';
   // Use printViaIframe (no popup block on mobile)
   if(typeof printViaIframe==='function'){
     printViaIframe(html);
@@ -2191,7 +2195,7 @@ function qbShowUpiQR(){
   }
   var panel=document.getElementById('qbQrPanel');
   if(panel) panel.style.display=panel.style.display==='none'?'block':'none';
-  document.getElementById('qbUpiAmt').textContent='৳'+total.toFixed(2)+' — UPI: '+upiId;
+  document.getElementById('qbUpiAmt').textContent=''+getCur()+total.toFixed(2)+' — UPI: '+upiId;
 }
 
 function openP(n){document.getElementById('mo-'+n).classList.add('on');if(n==='purMo')popPurProds();}
@@ -2214,26 +2218,26 @@ function renderDash(){
   const low=D.prods.filter(p=>p.qt>0&&p.qt<=p.ro).length;
   const expw=D.prods.filter(p=>{if(!p.ex)return false;const[y,m]=p.ex.split('-').map(Number);return(y*12+m)-nym<=3;}).length;
   document.getElementById('st0').textContent=D.prods.length;
-  document.getElementById('st1').textContent='₹'+todSales.toFixed(0);
+  document.getElementById('st1').textContent=''+getCur()+todSales.toFixed(0);
   document.getElementById('st2').textContent=low;
   // Low stock buying value
   var lowVal=D.prods.filter(function(p){return p.qt>0&&p.qt<=p.ro;}).reduce(function(s,p){return s+p.qt*p.pu;},0);
   var st2v=document.getElementById('st2val');
-  if(st2v) st2v.textContent=lowVal>0?'₹'+(lowVal>=1000?(lowVal/1000).toFixed(1)+'K':lowVal.toFixed(0))+' মূল্য':'';
+  if(st2v) st2v.textContent=lowVal>0?''+getCur()+(lowVal>=1000?(lowVal/1000).toFixed(1)+'K':lowVal.toFixed(0))+' মূল্য':'';
   document.getElementById('st3').textContent=expw;
   // Stock values
   const totalPu=D.prods.reduce((s,p)=>s+(p.qt*p.pu),0);
   const totalSe=D.prods.reduce((s,p)=>s+(p.qt*p.se),0);
   const puEl=document.getElementById('stPu');
   const seEl=document.getElementById('stSe');
-  if(puEl) puEl.textContent='₹'+(totalPu>=1000?(totalPu/1000).toFixed(1)+'K':totalPu.toFixed(0));
-  if(seEl) seEl.textContent='₹'+(totalSe>=1000?(totalSe/1000).toFixed(1)+'K':totalSe.toFixed(0));
+  if(puEl) puEl.textContent=''+getCur()+(totalPu>=1000?(totalPu/1000).toFixed(1)+'K':totalPu.toFixed(0));
+  if(seEl) seEl.textContent=''+getCur()+(totalSe>=1000?(totalSe/1000).toFixed(1)+'K':totalSe.toFixed(0));
   let ah='';
   D.prods.filter(p=>p.qt===0).forEach(p=>{ah+=`<div class="al d"><span>❌</span><div><b>${p.n}</b> — স্টক শেষ!</div></div>`;});
   D.prods.filter(p=>p.qt>0&&p.qt<=p.ro).forEach(p=>{ah+=`<div class="al w"><span>⚠️</span><div><b>${p.n}</b> — মাত্র ${p.qt} টি।</div></div>`;});
   D.prods.filter(p=>{if(!p.ex)return false;const[y,m]=p.ex.split('-').map(Number);const d=(y*12+m)-nym;return d>=0&&d<=3;}).forEach(p=>{ah+=`<div class="al d"><span>📅</span><div><b>${p.n}</b> — মেয়াদ: ${p.ex}</div></div>`;});
   const creds=D.bills.filter(b=>b.pay==='credit');
-  if(creds.length)ah+=`<div class="al w"><span>📋</span><div>বাকি: ${creds.length} জন — ₹${creds.reduce((s,b)=>s+b.tot,0).toFixed(0)}</div></div>`;
+  if(creds.length)ah+=`<div class="al w"><span>📋</span><div>বাকি: ${creds.length} জন — ${getCur()}${creds.reduce((s,b)=>s+b.tot,0).toFixed(0)}</div></div>`;
   document.getElementById('dAlerts').innerHTML=ah;
 
   const td2=new Date().toISOString().split('T')[0];
@@ -2293,7 +2297,7 @@ function renderInv(){
     info.style.cssText='flex:1;min-width:0;';
     info.innerHTML='<div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+p.n+(p.ptype?'<span style="font-size:10px;background:var(--PL);color:var(--P);border-radius:4px;padding:1px 5px;margin-left:5px;">'+p.ptype+'</span>':'')+'</div>'
       +'<div style="font-size:10px;color:var(--TXL);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+(p.co||'')+(p.cmp?' · '+p.cmp:'')+'</div>'
-      +'<div style="display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;">'+sb+eb+'<span style="font-size:10px;color:var(--TXL);">₹'+p.se+'</span><span style="font-size:10px;color:var(--TXL);">MRP ₹'+p.mr+'</span></div>'
+      +'<div style="display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;">'+sb+eb+'<span style="font-size:10px;color:var(--TXL);">'+getCur()+p.se+'</span><span style="font-size:10px;color:var(--TXL);">MRP '+getCur()+p.mr+'</span></div>'
       +'<div class="prog" style="margin-top:4px;height:3px;"><div class="prf '+ec+'" style="width:'+pct+'%;height:3px;"></div></div>';
 
     // Action buttons
@@ -2324,7 +2328,7 @@ function renderInv(){
   el.appendChild(spacer);
 }
 
-function openAdd(){eProd=null;clearProdForm();openP('addProd');}
+function openAdd(){eProd=null;clearProdForm();hideDupSuggest();openP('addProd');}
 function clearProdForm(){
   document.getElementById('apT').textContent='+ Add Items';
   var delBtn=document.getElementById('prodDelBtn');if(delBtn)delBtn.style.display='none';
@@ -2334,15 +2338,15 @@ function clearProdForm(){
   document.getElementById('pCodeBox').style.display='none';
   document.getElementById('autoFillStatus').style.display='none';
   document.getElementById('aiImgStatus').style.display='none';
-  var sg=document.getElementById('pNSuggest');if(sg){sg.style.display='none';sg.innerHTML='';}
 }
 function clearImg(){
   document.getElementById('pImgSh').src='';
   document.getElementById('pImgPv').style.display='none';
   document.getElementById('pImg').value='';
 }
-function eProdFn(id){
+function eProdFn(id){hideDupSuggest();
   const p=D.prods.find(x=>x.id===id);if(!p)return;
+  clearProdForm();
   eProd=id;document.getElementById('apT').textContent='✏️ Edit Item';
   var delBtn=document.getElementById('prodDelBtn');if(delBtn)delBtn.style.display='block';
   if(p.ptype) selProdType(p.ptype);
@@ -2357,7 +2361,6 @@ function eProdFn(id){
   document.getElementById('pCodeBox').style.display='block';
   document.getElementById('pCodeBox').innerHTML=`<div class="al s" style="margin:0;"><span>📷</span><div>পণ্য কোড: <b style="font-family:'Poppins',sans-serif;font-size:15px;">${p.code||'—'}</b></div></div>`;
   if(p.img){document.getElementById('pImgSh').src=p.img;document.getElementById('pImgPv').style.display='block';}
-  var sg=document.getElementById('pNSuggest');if(sg){sg.style.display='none';sg.innerHTML='';}
   openP('addProd');
 }
 function dProd(id){
@@ -2368,27 +2371,23 @@ function dProd(id){
     act('🗑️','মুছে ফেলা: '+p.n);saveD();renderInv();renderDash();toast('✅ মুছে ফেলা হয়েছে');
   });
 }
+function hideDupSuggest(){
+  var box=document.getElementById('pNSuggest');
+  if(box){box.style.display='none';box.innerHTML='';}
+}
 function checkDupName(){
   const box=document.getElementById('pNSuggest');
   const q=document.getElementById('pN').value.trim().toLowerCase();
-  if(!q){box.style.display='none';box.innerHTML='';return;}
-  const matches=D.prods.filter(function(p){
-    if(eProd&&p.id===eProd)return false;
-    return p.n.toLowerCase().includes(q);
-  }).slice(0,6);
-  if(!matches.length){box.style.display='none';box.innerHTML='';return;}
+  const matches=q?D.prods.filter(function(p){return !(eProd&&p.id===eProd)&&String(p.n||'').toLowerCase().includes(q);}).slice(0,6):[];
+  if(!matches.length){hideDupSuggest();return;}
+  const h=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
   box.innerHTML='<div style="padding:6px 10px;font-size:10.5px;font-weight:700;color:var(--TXM);border-bottom:1px solid var(--BD);">⚠️ একই নামে '+matches.length+'টি পণ্য আগে থেকেই আছে —</div>'+
     matches.map(function(p){
-      return '<div onclick="pickDupSuggest(\''+p.id+'\')" style="padding:9px 10px;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--BD);display:flex;justify-content:space-between;align-items:center;gap:8px;">'+
-        '<div><b>'+p.n+'</b>'+(p.co?'<span style="color:var(--TXL);font-size:11px;"> · '+p.co+'</span>':'')+'</div>'+
-        '<div style="font-size:11px;color:var(--TXM);white-space:nowrap;">স্টক: '+p.qt+'</div></div>';
+      return '<div onclick="pickDupSuggest(\''+p.id+'\')" style="padding:9px 10px;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--BD);display:flex;justify-content:space-between;gap:8px;"><div><b>'+h(p.n)+'</b>'+(p.co?'<span style="color:var(--TXL);font-size:11px;"> · '+h(p.co)+'</span>':'')+'</div><div style="font-size:11px;color:var(--TXM);white-space:nowrap;">স্টক: '+h(p.qt)+'</div></div>';
     }).join('');
   box.style.display='block';
 }
-function pickDupSuggest(id){
-  document.getElementById('pNSuggest').style.display='none';
-  eProdFn(id);
-}
+function pickDupSuggest(id){hideDupSuggest();eProdFn(id);}
 function saveProd(){
   const n=document.getElementById('pN').value.trim();
   if(!n){toast('⚠️ পণ্যের নাম দিন');return;}
@@ -2403,12 +2402,12 @@ function saveProd(){
   const prod={id,code,n,co:document.getElementById('pCo').value,cmp:document.getElementById('pCmp').value,
     use:document.getElementById('pUse').value,
     doseA:document.getElementById('pDoseA').value,doseC:document.getElementById('pDoseC').value,
-    qt:parseInt(document.getElementById('pQt').value)||0,
-    ro:parseInt(document.getElementById('pRo').value)||10,pu:parseFloat(document.getElementById('pPu').value)||0,
+    qt:_rnd(document.getElementById('pQt').value),unit:(document.getElementById('pUnit')||{}).value||'pcs',
+    ro:_rnd(document.getElementById('pRo').value)||10,pu:parseFloat(document.getElementById('pPu').value)||0,
     se:parseFloat(document.getElementById('pSe').value)||0,mr:parseFloat(document.getElementById('pMr').value)||0,
     mf:document.getElementById('pMf').value,ex:document.getElementById('pEx').value,batch:document.getElementById('pBatch').value.trim(),
     ptype:document.getElementById('pType').value||'Tab',
-    img:old?old.img:(document.getElementById('pImgSh').src.startsWith('data:')?document.getElementById('pImgSh').src:'')};
+    img:_prodImg()};
   if(eProd){const idx=D.prods.findIndex(x=>x.id===id);D.prods[idx]=prod;}
   else D.prods.push(prod);
   const isNew=!eProd;
@@ -2417,7 +2416,7 @@ function saveProd(){
   // Auto-show QR after adding (only for new products, not edits)
   if(isNew)setTimeout(()=>showQR(prod.id),400);
 }
-function prvImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{document.getElementById('pImgSh').src=e.target.result;document.getElementById('pImgPv').style.display='block';};r.readAsDataURL(f);}
+function prvImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{_compressImg(e.target.result,600,.75,function(d){document.getElementById('pImgSh').src=d;document.getElementById('pImgPv').style.display='block';});};r.readAsDataURL(f);}
 
 // ════════════════════════════
 // BARCODE LABEL
@@ -2427,9 +2426,9 @@ function showQR(id){ // kept as showQR for compatibility
   document.getElementById('bcPName').textContent=p.n;
   document.getElementById('bcPCode').textContent=p.code||'N/A';
   document.getElementById('bcPriceRow').innerHTML=
-    `<span style="color:var(--TXL);">ক্রয়: </span><b style="color:var(--P);">₹${p.pu}</b>
-     &nbsp;·&nbsp;<span style="color:var(--TXL);">বিক্রয়: </span><b style="color:var(--GRN);">₹${p.se}</b>
-     &nbsp;·&nbsp;<span style="color:var(--TXL);">MRP: </span><b>₹${p.mr}</b>
+    `<span style="color:var(--TXL);">ক্রয়: </span><b style="color:var(--P);">${getCur()}${p.pu}</b>
+     &nbsp;·&nbsp;<span style="color:var(--TXL);">বিক্রয়: </span><b style="color:var(--GRN);">${getCur()}${p.se}</b>
+     &nbsp;·&nbsp;<span style="color:var(--TXL);">MRP: </span><b>${getCur()}${p.mr}</b>
      &nbsp;·&nbsp;<span style="color:var(--TXL);">স্টক: </span><b style="color:${p.qt<=p.ro?'var(--RED)':'var(--GRN)'};">${p.qt}</b>`;
   const svg=document.getElementById('bcSvg');
   try{
@@ -2472,7 +2471,7 @@ function printBarcode(){
     .btn-print{display:block;background:#0B5ED7;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;font-size:14px;cursor:pointer;margin-top:12px;font-family:'Noto Sans Bengali',sans-serif;}
     @media print{.btn-print,.page-title{display:none;}body{padding:5px;}@page{size:A4;margin:8mm;}}
   </style></head><body>
-  <div class="page-title">'+getShopName()+' — Barcode Labels · Print করুন, কেটে পণ্যে লাগান</div>
+  <div class="page-title">${getShopName()} — Barcode Labels · Print করুন, কেটে পণ্যে লাগান</div>
   <div class="labels">
     ${[1,2,3,4,5,6].map(()=>`
     <div class="label">
@@ -2484,8 +2483,7 @@ function printBarcode(){
   </div>
   <button class="btn-print" onclick="window.print()">🖨️ Print করুন (6টি Label)</button>
   \u003cscript>document.fonts.ready.then(()=>setTimeout(()=>window.print(),600));<\/script>
-  
-</body></html>`;
+  </body></html>`;
   printViaIframe(__html);
 }
 
@@ -2509,7 +2507,7 @@ function printAllLabels(){
     .btn-print{display:block;background:#0B5ED7;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;font-size:13px;cursor:pointer;margin-top:10px;}
     @media print{.btn-print,h1{display:none;}@page{size:A4;margin:8mm;}}
   </style></head><body>
-  <h1>"+getShopName()+" — সব পণ্যের Barcode Label</h1>
+  <h1>${getShopName()} — সব পণ্যের Barcode Label</h1>
   <div class="grid" id="labGrid"></div>
   <button class="btn-print" onclick="window.print()">🖨️ সব Label Print করুন</button>
   \u003cscript>
@@ -2527,8 +2525,7 @@ function printAllLabels(){
     });
     document.fonts.ready.then(()=>setTimeout(()=>window.print(),800));
   <\/script>
-  
-</body></html>`;
+  </body></html>`;
   printViaIframe(__html);
   toast(`🖨️ ${D.prods.length} টি label তৈরি হচ্ছে...`);
 }
@@ -2625,7 +2622,7 @@ function handleBillScan(code){
     const ex=eBills.find(i=>i.pid===p.id);
     if(ex)ex.qt+=1;else eBills.push({pid:p.id,n:p.n,qt:1,pr:p.se,batch:p.batch||'',ex:p.ex||''});
     renderBI();
-    el.innerHTML=`<div style="color:var(--GRN);font-size:13px;">✅ <b>${p.n}</b> বিলে যোগ হয়েছে!<br><span style="font-size:11px;color:var(--TXL);">স্টক বাকি: ${p.qt-1} · ₹${p.se}</span></div>`;
+    el.innerHTML=`<div style="color:var(--GRN);font-size:13px;">✅ <b>${p.n}</b> বিলে যোগ হয়েছে!<br><span style="font-size:11px;color:var(--TXL);">স্টক বাকি: ${p.qt-1} · ${getCur()}${p.se}</span></div>`;
     // Auto-resume scan after 1.5s for next product
     setTimeout(()=>{
       if(document.getElementById('mo-billScan').classList.contains('on')){
@@ -2680,7 +2677,7 @@ function addByCode(id){
     return;
   }
   const ex=eBills.find(i=>i.pid===p.id);
-  if(ex)ex.qt+=1;else eBills.push({pid:p.id,n:p.n,qt:1,pr:p.se});
+  if(ex){if(ex.qt+1>p.qt){toast('⚠️ Only '+p.qt+' in stock');return;}ex.qt=_rnd(ex.qt+1);}else eBills.push({pid:p.id,n:p.n,qt:1,unit:p.unit||'',pr:p.se});
   renderBI();toast(`✅ ${p.n} যোগ হয়েছে`);
 }
 function showOutOfStockOrder(p){
@@ -2695,7 +2692,7 @@ function showOutOfStockOrder(p){
 // ════════════════════════════
 function popBillProds(){
   const sel=document.getElementById('bProd');
-  sel.innerHTML='<option value="">-- পণ্য --</option>'+D.prods.filter(p=>p.qt>0).map(p=>`<option value="${p.id}" data-pr="${p.se}">${p.n} (${p.qt}) ₹${p.se}</option>`).join('');
+  sel.innerHTML='<option value="">-- পণ্য --</option>'+D.prods.filter(p=>p.qt>0).map(p=>`<option value="${p.id}" data-pr="${p.se}">${p.n} (${p.qt}) ${getCur()}${p.se}</option>`).join('');
   document.getElementById('cDL').innerHTML=D.custs.map(c=>`<option value="${c.n}">`).join('');
 }
 function onBProd(){const op=document.getElementById('bProd').selectedOptions[0];if(op&&op.dataset.pr)document.getElementById('bPr').value=op.dataset.pr;}
@@ -2711,8 +2708,9 @@ function selPay(m){
 let _lastQrAmt=-1;
 function genUpiQR(){
   const upiId=localStorage.getItem('shopUPI')||'';
+  if(!upiId){var _bx=document.getElementById('upiQrBox');if(_bx)_bx.innerHTML='<div style="font-size:11px;color:#dc2626;padding:8px;">Set your UPI ID in Settings first</div>';return;}
   const amt=parseFloat((document.getElementById('bFin').textContent||'0').replace(/[^\d.]/g,''))||0;
-  document.getElementById('upiAmtTxt').textContent='₹'+amt.toFixed(2)+' পরিশোধ করুন';
+  document.getElementById('upiAmtTxt').textContent=''+getCur()+amt.toFixed(2)+' পরিশোধ করুন';
   document.getElementById('upiIdTxt').textContent='UPI: '+upiId;
   // Only rebuild QR if amount changed
   if(amt===_lastQrAmt) return;
@@ -2733,11 +2731,11 @@ function addBI(){
   const pid=document.getElementById('bProd').value;
   if(!pid){toast('⚠️ উপরের dropdown থেকে পণ্য বেছে নিন');return;}
   const prod=D.prods.find(p=>p.id===pid);if(!prod)return;
-  const qt=parseInt(document.getElementById('bQty').value)||1;
+  const qt=_rnd(document.getElementById('bQty').value)||1;
   const pr=parseFloat(document.getElementById('bPr').value)||prod.se;
-  if(qt>prod.qt){toast(`⚠️ স্টকে মাত্র ${prod.qt} টি`);return;}
+  if(qt>prod.qt){toast(`⚠️ স্টকে মাত্র ${prod.qt} ${prod.unit||'টি'}`);return;}
   const ex=eBills.find(i=>i.pid===pid);
-  if(ex)ex.qt=Math.min(ex.qt+qt,prod.qt);else eBills.push({pid,n:prod.n,qt,pr,batch:prod.batch||'',ex:prod.ex||'',ptype:prod.ptype||''});
+  if(ex)ex.qt=_rnd(Math.min(ex.qt+qt,prod.qt));else eBills.push({pid,n:prod.n,qt,unit:prod.unit||'',pr,batch:prod.batch||'',ex:prod.ex||'',ptype:prod.ptype||''});
   renderBI();document.getElementById('bQty').value=1;
 }
 function renderBI(){
@@ -2746,36 +2744,36 @@ function renderBI(){
   el.innerHTML=eBills.map((it,i)=>`<div class="blit">
     <div style="flex:1;font-size:12px;">
       <div style="font-weight:600;">${it.n}</div>
-      <div style="font-size:10.5px;color:var(--TXL);">₹${it.pr} প্রতিটি</div>
+      <div style="font-size:10.5px;color:var(--TXL);">${getCur()}${it.pr} প্রতিটি</div>
       ${it.batch||it.ex?`<div style="font-size:10px;color:var(--TXM);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;">${it.batch?`<span style="background:var(--PL);color:var(--P);border-radius:4px;padding:1px 5px;">🔢 ${it.batch}</span>`:''} ${it.ex?`<span style="background:var(--ORGL);color:var(--ORG);border-radius:4px;padding:1px 5px;">📅 ${it.ex}</span>`:''}</div>`:''}
     </div>
-    <input class="fi" type="number" value="${it.qt}" min="1" style="width:50px;padding:5px;text-align:center;font-size:12px;" oninput="updBQ(${i},this.value)">
-    <div style="min-width:52px;text-align:right;font-weight:600;color:var(--P);font-size:12px;">₹${(it.qt*it.pr).toFixed(1)}</div>
+    <input class="fi" type="number" step="any" value="${it.qt}" min="0" style="width:60px;padding:5px;text-align:center;font-size:12px;" oninput="updBQ(${i},this.value)">
+    <div style="min-width:52px;text-align:right;font-weight:600;color:var(--P);font-size:12px;">${getCur()}${(it.qt*it.pr).toFixed(1)}</div>
     <button onclick="rmBI(${i})" style="background:var(--REDL);color:var(--RED);border:none;border-radius:6px;padding:4px 7px;cursor:pointer;font-size:12px;">✕</button>
   </div>`).join('');
   document.getElementById('bTotBox').style.display='block';calcBT();
 }
-function updBQ(i,v){eBills[i].qt=parseInt(v)||1;calcBT();}
+function updBQ(i,v){var p=D.prods.find(x=>x.id===eBills[i].pid);var q=_rnd(v)||1;if(p&&q>p.qt){q=p.qt;toast('⚠️ Only '+p.qt+' in stock');eBills[i].qt=q;renderBI();return;}eBills[i].qt=q;calcBT();}
 function rmBI(i){eBills.splice(i,1);renderBI();}
 function calcBT(){
   const sub=eBills.reduce((s,i)=>s+i.qt*i.pr,0);
-  const disc=parseFloat(document.getElementById('bDisc').value)||0;
+  const disc=Math.min(Math.max(parseFloat(document.getElementById('bDisc').value)||0,0),sub);
   const gstPct=parseFloat(document.getElementById('bGst').value)||0;
   const afterDisc=sub-disc;
   const gstAmt=afterDisc*(gstPct/100);
   const fin=afterDisc+gstAmt;
-  document.getElementById('bSub').textContent='₹'+sub.toFixed(1);
-  document.getElementById('bFin').textContent='₹'+fin.toFixed(1);
+  document.getElementById('bSub').textContent=''+getCur()+sub.toFixed(1);
+  document.getElementById('bFin').textContent=''+getCur()+fin.toFixed(1);
   const gstRow=document.getElementById('bGstRow');
   const gstAmtEl=document.getElementById('bGstAmt');
   if(gstPct>0){
     gstRow.style.display='flex';
-    gstAmtEl.textContent='₹'+gstAmt.toFixed(1)+' ('+gstPct+'%)';
+    gstAmtEl.textContent=''+getCur()+gstAmt.toFixed(1)+' ('+gstPct+'%)';
   } else {
     gstRow.style.display='none';
   }
   if(payMethod==='upi'){
-    document.getElementById('upiAmtTxt').textContent='₹'+fin.toFixed(2)+' পরিশোধ করুন';
+    document.getElementById('upiAmtTxt').textContent=''+getCur()+fin.toFixed(2)+' পরিশোধ করুন';
   }
 }
 function genBill(){
@@ -2790,14 +2788,14 @@ function genBill(){
     return;
   }
   const sub=eBills.reduce((s,i)=>s+i.qt*i.pr,0);
-  const disc=parseFloat(document.getElementById('bDisc').value)||0;
+  const disc=Math.min(Math.max(parseFloat(document.getElementById('bDisc').value)||0,0),sub);
   const gstPct=parseFloat(document.getElementById('bGst').value)||0;
   const gstAmt=(sub-disc)*(gstPct/100);
   const tot=(sub-disc)+gstAmt;
   const cn=document.getElementById('bCN').value||'সাধারণ কাস্টমার';
   const cp=document.getElementById('bCP').value||'';
   const upi=document.getElementById('upiTxn')?.value||'';
-  const bid='INV-'+new Date().getFullYear().toString().slice(2)+String(D.bills.length+1).padStart(4,'0');
+  const bid=_nextBillId();
   const dt=new Date().toLocaleDateString('bn-IN',{year:'numeric',month:'long',day:'numeric'});
   const tm=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
   eTmpBill={id:bid,dt:new Date().toISOString().split('T')[0],cn,cp,it:eBills.map(i=>({...i})),sub,disc,gstPct,gstAmt,tot,pay:payMethod,upi};
@@ -2813,11 +2811,11 @@ function genBill(){
       <p style="font-size:11.5px;">কাস্টমার: <b>${cn}</b>${_showCustMob&&cp?` | 📞 ${cp}`:''}</p>
       <p style="font-size:11px;margin-top:3px;">পেমেন্ট: <b>${payLbl}</b>${upi?' | '+upi:''}</p></div>
     <table class="bptb"><thead><tr><th>#</th><th>পণ্যের নাম</th><th>পরিমাণ</th><th>মূল্য</th><th>মোট</th></tr></thead>
-      <tbody>${eBills.map((it,i)=>`<tr><td>${i+1}</td><td>${it.n}${it.ptype?'<span style="font-size:9px;background:#eef2ff;color:#4f46e5;border-radius:3px;padding:1px 4px;margin-left:3px;">'+it.ptype+'</span>':''}${it.batch?'<br><span style="font-size:9px;color:#666;">Batch: '+it.batch+'</span>':''}${it.ex?'<br><span style="font-size:9px;color:#e67e00;">Exp: '+it.ex+'</span>':''}</td><td>${it.qt}</td><td>₹${it.pr}</td><td>₹${(it.qt*it.pr).toFixed(1)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td colspan="4" style="text-align:right;">উপমোট</td><td>₹${sub.toFixed(1)}</td></tr>
-        ${disc>0?`<tr><td colspan="4" style="text-align:right;">ছাড়</td><td>-₹${disc.toFixed(1)}</td></tr>`:''}
-        ${gstPct>0?`<tr><td colspan="4" style="text-align:right;">GST (${gstPct}%)</td><td>₹${gstAmt.toFixed(1)}</td></tr>`:''}
-        <tr style="background:#f2f5fb;"><td colspan="4" style="text-align:right;font-weight:700;">💰 মোট</td><td style="font-weight:700;">₹${tot.toFixed(1)}</td></tr>
+      <tbody>${eBills.map((it,i)=>`<tr><td>${i+1}</td><td>${it.n}${it.ptype?'<span style="font-size:9px;background:#eef2ff;color:#4f46e5;border-radius:3px;padding:1px 4px;margin-left:3px;">'+it.ptype+'</span>':''}${it.batch?'<br><span style="font-size:9px;color:#666;">Batch: '+it.batch+'</span>':''}${it.ex?'<br><span style="font-size:9px;color:#e67e00;">Exp: '+it.ex+'</span>':''}</td><td>${it.qt}</td><td>${getCur()}${it.pr}</td><td>${getCur()}${(it.qt*it.pr).toFixed(1)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="4" style="text-align:right;">উপমোট</td><td>${getCur()}${sub.toFixed(1)}</td></tr>
+        ${disc>0?`<tr><td colspan="4" style="text-align:right;">ছাড়</td><td>-${getCur()}${disc.toFixed(1)}</td></tr>`:''}
+        ${gstPct>0?`<tr><td colspan="4" style="text-align:right;">GST (${gstPct}%)</td><td>${getCur()}${gstAmt.toFixed(1)}</td></tr>`:''}
+        <tr style="background:#f2f5fb;"><td colspan="4" style="text-align:right;font-weight:700;">💰 মোট</td><td style="font-weight:700;">${getCur()}${tot.toFixed(1)}</td></tr>
       </tfoot></table>
     ${(function(){
       var drugs=localStorage.getItem('showDrugsLic')==='1'?localStorage.getItem('drugsLic')||'':'';
@@ -2837,7 +2835,7 @@ function genBill(){
       var _upiId=localStorage.getItem('shopUPI')||'';
       var _shopNm=getShopName();
       var _upiUrl='upi://pay?pa='+encodeURIComponent(_upiId)+'&pn='+encodeURIComponent(_shopNm)+'&am='+tot.toFixed(2)+'&cu=INR';
-      return _upiId?'<div style="text-align:center;border-top:1px dashed #ccc;margin-top:10px;padding-top:10px;"><div style="font-size:11px;font-weight:700;color:#0B5ED7;margin-bottom:6px;">📱 UPI দিয়ে পেমেন্ট করুন</div><div id=\'billUpiQrBox\' style=\'display:inline-block;background:#fff;padding:8px;border-radius:8px;border:2px solid #dde6f0;\'></div><div style="font-size:10px;color:#555;margin-top:5px;">UPI: '+_upiId+'</div><div style="font-size:11px;font-weight:700;color:#0B5ED7;margin-top:3px;">₹'+tot.toFixed(2)+'</div></div>'
+      return _upiId?'<div style="text-align:center;border-top:1px dashed #ccc;margin-top:10px;padding-top:10px;"><div style="font-size:11px;font-weight:700;color:#0B5ED7;margin-bottom:6px;">📱 UPI দিয়ে পেমেন্ট করুন</div><div id=\'billUpiQrBox\' style=\'display:inline-block;background:#fff;padding:8px;border-radius:8px;border:2px solid #dde6f0;\'></div><div style="font-size:10px;color:#555;margin-top:5px;">UPI: '+_upiId+'</div><div style="font-size:11px;font-weight:700;color:#0B5ED7;margin-top:3px;">'+getCur()+tot.toFixed(2)+'</div></div>'
       :'';
     })():''}
     <div class="bpf">ধন্যবাদ! সুস্থ থাকুন। 🙏<br><b>${getShopName()}</b></div></div>`;
@@ -2861,7 +2859,7 @@ function genBill(){
 function confirmBill(){
   if(!eTmpBill)return;
   D.bills.push(eTmpBill);
-  (eTmpBill.it||[]).forEach(it=>{const p=D.prods.find(x=>x.id===it.pid);if(p)p.qt=Math.max(0,p.qt-it.qt);});
+  (eTmpBill.it||[]).forEach(it=>{const p=D.prods.find(x=>x.id===it.pid);if(p){try{_fefoTake(p,it);}catch(e){}p.qt=Math.max(0,p.qt-it.qt);}});
   if(eTmpBill.cp){let c=D.custs.find(x=>x.p===eTmpBill.cp);if(!c){c={id:uid(),n:eTmpBill.cn,p:eTmpBill.cp,a:'',nt:'',rm:'',meds:[]};D.custs.push(c);}if(!c.meds)c.meds=[];(eTmpBill.it||[]).forEach(it=>{if(!c.meds.includes(it.n))c.meds.push(it.n);});}
   // ── AUTO বাকির খাতা: পেমেন্ট 'credit' হলে due-তে যোগ ──
   if(eTmpBill.pay==='credit'){
@@ -2886,11 +2884,11 @@ function confirmBill(){
         payments:[],
         billId:billId
       });
-      act('📋','বাকি যোগ: '+custName+' ₹'+billAmt.toFixed(1));
-      toast('📋 বাকির খাতায় যোগ হয়েছে! (₹'+billAmt.toFixed(1)+')',3500);
+      act('📋','বাকি যোগ: '+custName+' '+getCur()+billAmt.toFixed(1));
+      toast('📋 বাকির খাতায় যোগ হয়েছে! ('+getCur()+billAmt.toFixed(1)+')',3500);
     }
   }
-  act('🧾',`বিক্রয়: ${eTmpBill.cn} ₹${eTmpBill.tot.toFixed(1)}`);saveD();
+  act('🧾',`বিক্রয়: ${eTmpBill.cn} ${getCur()}${eTmpBill.tot.toFixed(1)}`);saveD();
   eBills=[];eTmpBill=null;
   [['bCN',''],['bCP',''],['bDisc','0'],['bGst','0']].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.value=x[1];});
   renderBI();popBillProds();closeP('bPrev');
@@ -2914,7 +2912,7 @@ function printBillPDF(){
     + '.bptb td{padding:5px 4px;border-bottom:1px solid #eee;}'
     + '.bpf{text-align:center;margin-top:8px;font-size:10px;color:#555;}'
     + '@media print{body{background:#fff;padding:0;}}'
-    + '</style></head><body><div class="bp">' + cont.querySelector('.bp').innerHTML + '</div>\n</body></html>';
+    + '</style></head><body><div class="bp">' + cont.querySelector('.bp').innerHTML + '</div></body></html>';
   var blob = new Blob([billHTML],{type:'text/html'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
@@ -2947,12 +2945,14 @@ function buildBillText(bill){
   txt+=`━━━━━━━━━━━━━━━━━━━━\n`;
   txt+=`*পণ্যের তালিকা:*\n`;
   (bill.it||[]).forEach((it,i)=>{
-    txt+=`   ${it.qt} × ₹${it.pr} = *₹${(it.qt*it.pr).toFixed(1)}*\n`;
+    txt+=`   ${i+1}. ${it.n}: ${it.qt}${it.unit?' '+it.unit:''} × ${getCur()}${it.pr} = *${getCur()}${(it.qt*it.pr).toFixed(1)}*\n`;
   });
   txt+=`━━━━━━━━━━━━━━━━━━━━\n`;
-  txt+=`উপমোট: ₹${bill.sub.toFixed(1)}\n`;
-  if(bill.disc>0) txt+=`ছাড়: -₹${bill.disc.toFixed(1)}\n`;
-  txt+=`💰 *মোট: ₹${bill.tot.toFixed(1)}*\n`;
+  txt+=`উপমোট: ${getCur()}${bill.sub.toFixed(1)}\n`;
+  if(bill.disc>0) txt+=`ছাড়: -${getCur()}${bill.disc.toFixed(1)}\n`;
+  if(bill.gstPct>0) txt+=`GST (${bill.gstPct}%): ${getCur()}${(bill.gstAmt||0).toFixed(1)}\n`;
+  if(bill.retAmt>0) txt+=`Returned: -${getCur()}${bill.retAmt.toFixed(1)}\n`;
+  txt+=`💰 *মোট: ${getCur()}${bill.tot.toFixed(1)}*\n`;
   txt+=`💳 পেমেন্ট: ${payLbl}\n`;
   txt+=`━━━━━━━━━━━━━━━━━━━━\n`;
   txt+=`🙏 ধন্যবাদ! সুস্থ থাকুন।`;
@@ -3228,7 +3228,7 @@ function renderCust(){
           +'<div style="font-size:11px;color:var(--TXL);">📞 '+c.p+(c.a?' · '+c.a:'')+'</div>'
         +'</div>'
         +'<div style="display:flex;align-items:center;gap:5px;">'
-          +'<div style="text-align:right;"><div style="font-size:11px;font-weight:700;color:var(--GRN);">₹'+tot.toFixed(0)+'</div>'+rmDiv+'</div>'
+          +'<div style="text-align:right;"><div style="font-size:11px;font-weight:700;color:var(--GRN);">'+getCur()+tot.toFixed(0)+'</div>'+rmDiv+'</div>'
           +callBtn
           +starBtn
         +'</div>'
@@ -3247,14 +3247,14 @@ function vCust(id){
       <div><div style="font-size:10px;color:var(--TXL);">📞 মোবাইল</div><a href="tel:+91${c.p.replace(/[^0-9]/g,'').replace(/^(91|0)/,'')}" style="font-weight:700;color:var(--GRN);font-size:14px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;margin-top:2px;"><span style="background:var(--GRNL);border:1.5px solid var(--GRN);border-radius:8px;padding:5px 12px;display:inline-flex;align-items:center;gap:6px;">📞 ${c.p}</span></a></div>
       <div><div style="font-size:10px;color:var(--TXL);">📍 ঠিকানা</div><div style="font-weight:700;">${c.a||'-'}</div></div>
       <div><div style="font-size:10px;color:var(--TXL);">🧾 বিল</div><div style="font-weight:700;">${cb.length} টি</div></div>
-      <div><div style="font-size:10px;color:var(--TXL);">💰 মোট ক্রয়</div><div style="font-weight:700;color:var(--GRN);">₹${tot.toFixed(0)}</div></div>
+      <div><div style="font-size:10px;color:var(--TXL);">💰 মোট ক্রয়</div><div style="font-weight:700;color:var(--GRN);">${getCur()}${tot.toFixed(0)}</div></div>
     </div>${c.nt?`<div style="margin-top:8px;padding:7px;background:var(--BG);border-radius:7px;font-size:11.5px;">📋 ${c.nt}</div>`:''}</div>
     <div class="card" style="margin-bottom:8px;"><div class="ct">💊 ব্যবহৃত ওষুধ</div>
       <div style="display:flex;flex-wrap:wrap;">${(c.meds||[]).length?(c.meds||[]).map(m=>`<span class="chip">💊 ${m}</span>`).join(''):'<span style="font-size:12px;color:var(--TXL);">তথ্য নেই</span>'}</div></div>
     <div class="card" style="margin-bottom:9px;"><div class="ct">🧾 ক্রয় ইতিহাস</div>
-      ${cb.length?cb.slice(-5).reverse().map(b=>`<div style="padding:6px 0;border-bottom:1px solid var(--BD);font-size:11.5px;display:flex;justify-content:space-between;"><div><div style="font-weight:600;">${b.dt}</div><div style="color:var(--TXL);font-size:10.5px;">${(b.it||[]).map(i=>i.n+'×'+i.qt).join(', ')}</div></div><div style="font-weight:700;color:var(--P);">₹${b.tot}</div></div>`).join(''):'<p style="font-size:12px;color:var(--TXL);">কোনো ক্রয় নেই</p>'}</div>
+      ${cb.length?cb.slice(-5).reverse().map(b=>`<div style="padding:6px 0;border-bottom:1px solid var(--BD);font-size:11.5px;display:flex;justify-content:space-between;"><div><div style="font-weight:600;">${b.dt}</div><div style="color:var(--TXL);font-size:10.5px;">${(b.it||[]).map(i=>i.n+'×'+i.qt).join(', ')}</div></div><div style="font-weight:700;color:var(--P);">${getCur()}${b.tot}</div></div>`).join(''):'<p style="font-size:12px;color:var(--TXL);">কোনো ক্রয় নেই</p>'}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-      <button class="btn btn-p" onclick="closeP('cDet');document.getElementById('bCN').value='${c.n}';document.getElementById('bCP').value='${c.p}';goP('bill',document.querySelectorAll('.nb')[3]);">🧾 বিল তৈরি</button>
+      <button class="btn btn-p" onclick="closeP('cDet');document.getElementById('bCN').value='${_q(c.n)}';document.getElementById('bCP').value='${_q(c.p)}';goP('bill',document.querySelectorAll('.nb')[3]);">🧾 বিল তৈরি</button>
       <button class="btn btn-ghost" onclick="openRemEdit('${c.id}')">⏰ রিমাইন্ডার</button>
     </div>
     <!-- Due Reminder Send Buttons -->
@@ -3298,61 +3298,63 @@ function renderRep(){
   const td=new Date().toISOString().split('T')[0],mo=td.slice(0,7);
   const now=new Date(),nym=now.getFullYear()*12+now.getMonth();
   if(repT==='day'){
-    const bs=D.bills.filter(b=>b.dt===td);const tot=bs.reduce((s,b)=>s+(b.tot||0),0);const items=bs.reduce((s,b)=>s+(Array.isArray(b.it)?b.it.reduce((ss,i)=>ss+(i.qt||0),0):0),0);
+    const bs=D.bills.filter(b=>b.dt===td);const tot=bs.reduce((s,b)=>s+_net(b),0);const items=bs.reduce((s,b)=>s+(Array.isArray(b.it)?b.it.reduce((ss,i)=>ss+(i.qt||0),0):0),0);
     el.innerHTML=`<div class="sg">
-      <div class="sc"><div class="si g">💰</div><div><div class="sv g">₹${tot.toFixed(0)}</div><div class="sl">আজকের বিক্রয়</div></div></div>
+      <div class="sc"><div class="si g">💰</div><div><div class="sv g">${getCur()}${tot.toFixed(0)}</div><div class="sl">আজকের বিক্রয়</div></div></div>
       <div class="sc"><div class="si b">🧾</div><div><div class="sv b">${bs.length}</div><div class="sl">বিলের সংখ্যা</div></div></div>
       <div class="sc"><div class="si o">📦</div><div><div class="sv o">${items}</div><div class="sl">বিক্রিত পণ্য</div></div></div>
-      <div class="sc"><div class="si g">📊</div><div><div class="sv g">₹${bs.length?Math.round(tot/bs.length):0}</div><div class="sl">গড় বিল</div></div></div></div>
+      <div class="sc"><div class="si g">📊</div><div><div class="sv g">${getCur()}${bs.length?Math.round(tot/bs.length):0}</div><div class="sl">গড় বিল</div></div></div></div>
     <div class="card"><div class="ct">📋 আজকের বিল</div>
       ${bs.length?`<table class="rtb"><thead><tr><th>বিল নং</th><th>কাস্টমার</th><th>পেমেন্ট</th><th>মোট</th></tr></thead><tbody>
-      ${bs.map(b=>`<tr><td style="color:var(--P);font-weight:600;">${b.id}</td><td>${b.cn}</td><td>${{cash:'💵',upi:'📱',credit:'📋'}[b.pay]||''}</td><td style="font-weight:700;">₹${b.tot}</td></tr>`).join('')}
+      ${bs.map(b=>`<tr><td style="color:var(--P);font-weight:600;">${b.id}</td><td>${b.cn}</td><td>${{cash:'💵',upi:'📱',credit:'📋'}[b.pay]||''}</td><td style="font-weight:700;">${getCur()}${b.tot}</td></tr>`).join('')}
       </tbody></table>`:'<div class="empty"><div class="eic">📊</div><p>আজ কোনো বিক্রয় নেই</p></div>'}</div>`;
   }else if(repT==='mon'){
-    const bs=D.bills.filter(b=>b.dt.startsWith(mo));const tot=bs.reduce((s,b)=>s+b.tot,0);
-    const pur=D.purs.filter(p=>p.dt&&p.dt.startsWith(mo)).reduce((s,p)=>s+p.tot,0);const profit=tot-pur;
+    const bs=D.bills.filter(b=>b.dt.startsWith(mo));const tot=bs.reduce((s,b)=>s+_net(b),0);
+    const pur=D.purs.filter(p=>p.dt&&p.dt.startsWith(mo)).reduce((s,p)=>s+p.tot,0);const cogs=_cogs(bs);const expM=_expMonth(mo);const profit=tot-cogs-expM;
     const cashT=bs.filter(b=>b.pay==='cash').reduce((s,b)=>s+b.tot,0);
     const upiT=bs.filter(b=>b.pay==='upi').reduce((s,b)=>s+b.tot,0);
     const credT=bs.filter(b=>b.pay==='credit').reduce((s,b)=>s+b.tot,0);
     el.innerHTML=`<div class="sg">
-      <div class="sc"><div class="si g">💰</div><div><div class="sv g">₹${tot.toFixed(0)}</div><div class="sl">মাসের বিক্রয়</div></div></div>
+      <div class="sc"><div class="si g">💰</div><div><div class="sv g">${getCur()}${tot.toFixed(0)}</div><div class="sl">মাসের বিক্রয়</div></div></div>
       <div class="sc"><div class="si b">🧾</div><div><div class="sv b">${bs.length}</div><div class="sl">মোট বিল</div></div></div>
-      <div class="sc"><div class="si o">📥</div><div><div class="sv o">₹${pur.toFixed(0)}</div><div class="sl">মোট ক্রয়</div></div></div>
-      <div class="sc"><div class="si ${profit>=0?'g':'r'}">📈</div><div><div class="sv ${profit>=0?'g':'r'}">₹${profit.toFixed(0)}</div><div class="sl">আনু. লাভ</div></div></div></div>
+      <div class="sc"><div class="si o">📥</div><div><div class="sv o">${getCur()}${pur.toFixed(0)}</div><div class="sl">মোট ক্রয়</div></div></div>
+      <div class="sc"><div class="si ${profit>=0?'g':'r'}">📈</div><div><div class="sv ${profit>=0?'g':'r'}">${getCur()}${profit.toFixed(0)}</div><div class="sl">Net profit</div></div></div></div>
+    ${_plExtraCard(cogs,expM,pur)}
+    ${_gstFastCard(bs)}
     <div class="card"><div class="ct">💳 পেমেন্ট বিভাজন</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">
-        <div style="padding:10px;background:var(--GRNL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--GRN);">₹${cashT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">💵 নগদ</div></div>
-        <div style="padding:10px;background:var(--PL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--P);">₹${upiT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">📱 UPI</div></div>
-        <div style="padding:10px;background:var(--ORGL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--ORG);">₹${credT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">📋 বাকি</div></div>
+        <div style="padding:10px;background:var(--GRNL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--GRN);">${getCur()}${cashT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">💵 নগদ</div></div>
+        <div style="padding:10px;background:var(--PL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--P);">${getCur()}${upiT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">📱 UPI</div></div>
+        <div style="padding:10px;background:var(--ORGL);border-radius:9px;"><div style="font-size:16px;font-weight:700;color:var(--ORG);">${getCur()}${credT.toFixed(0)}</div><div style="font-size:10.5px;color:var(--TXL);">📋 বাকি</div></div>
       </div></div>`;
   }else if(repT==='pl'){
     // P&L Report
     const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);months.push(d.toISOString().slice(0,7));}
     el.innerHTML=`<div class="card"><div class="ct">📊 মাসিক লাভ-লোকসান</div>
-      <table class="rtb"><thead><tr><th>মাস</th><th>বিক্রয়</th><th>ক্রয়</th><th>লাভ</th></tr></thead><tbody>
-      ${months.map(m=>{const s=D.bills.filter(b=>b.dt.startsWith(m)).reduce((a,b)=>a+b.tot,0);const p=D.purs.filter(x=>x.dt&&x.dt.startsWith(m)).reduce((a,x)=>a+x.tot,0);const pr=s-p;
-      return`<tr><td>${m}</td><td style="color:var(--GRN);">₹${s.toFixed(0)}</td><td style="color:var(--RED);">₹${p.toFixed(0)}</td><td style="font-weight:700;color:${pr>=0?'var(--GRN)':'var(--RED)'};">₹${pr.toFixed(0)}</td></tr>`;}).join('')}
+      <table class="rtb"><thead><tr><th>Month</th><th>Sales</th><th>COGS</th><th>Expenses</th><th>Net profit</th></tr></thead><tbody>
+      ${months.map(m=>{const bm=D.bills.filter(b=>b.dt.startsWith(m));const s=bm.reduce((a,b)=>a+_net(b),0);const p=_cogs(bm);const ex=_expMonth(m);const pr=s-p-ex;
+      return`<tr><td>${m}</td><td style="color:var(--GRN);">${getCur()}${s.toFixed(0)}</td><td style="color:var(--RED);">${getCur()}${p.toFixed(0)}</td><td style="color:var(--RED);">${getCur()}${ex.toFixed(0)}</td><td style="font-weight:700;color:${pr>=0?'var(--GRN)':'var(--RED)'};">${getCur()}${pr.toFixed(0)}</td></tr>`;}).join('')}
       </tbody></table></div>
     <div class="card"><div class="ct">💳 বাকি পাওনা</div>
-      ${D.bills.filter(b=>b.pay==='credit').length?D.bills.filter(b=>b.pay==='credit').map(b=>`<div style="padding:7px 0;border-bottom:1px solid var(--BD);font-size:12px;display:flex;justify-content:space-between;"><div><b>${b.cn}</b><div style="color:var(--TXL);font-size:10.5px;">${b.dt} · ${b.id}</div></div><div style="font-weight:700;color:var(--RED);">₹${b.tot}</div></div>`).join(''):'<p style="font-size:12px;color:var(--TXL);">কোনো বাকি নেই ✅</p>'}</div>`;
+      ${D.bills.filter(b=>b.pay==='credit').length?D.bills.filter(b=>b.pay==='credit').map(b=>`<div style="padding:7px 0;border-bottom:1px solid var(--BD);font-size:12px;display:flex;justify-content:space-between;"><div><b>${b.cn}</b><div style="color:var(--TXL);font-size:10.5px;">${b.dt} · ${b.id}</div></div><div style="font-weight:700;color:var(--RED);">${getCur()}${b.tot}</div></div>`).join(''):'<p style="font-size:12px;color:var(--TXL);">কোনো বাকি নেই ✅</p>'}</div>`;
   }else if(repT==='stk'){
     const totV=D.prods.reduce((s,p)=>s+p.qt*p.pu,0);const selV=D.prods.reduce((s,p)=>s+p.qt*p.se,0);
     el.innerHTML=`<div class="sg">
       <div class="sc"><div class="si b">📦</div><div><div class="sv b">${D.prods.length}</div><div class="sl">মোট পণ্য</div></div></div>
-      <div class="sc"><div class="si o">💵</div><div><div class="sv o">₹${totV.toFixed(0)}</div><div class="sl">ক্রয়মূল্যে স্টক</div></div></div>
-      <div class="sc"><div class="si g">💹</div><div><div class="sv g">₹${selV.toFixed(0)}</div><div class="sl">বিক্রয়মূল্যে স্টক</div></div></div>
+      <div class="sc"><div class="si o">💵</div><div><div class="sv o">${getCur()}${totV.toFixed(0)}</div><div class="sl">ক্রয়মূল্যে স্টক</div></div></div>
+      <div class="sc"><div class="si g">💹</div><div><div class="sv g">${getCur()}${selV.toFixed(0)}</div><div class="sl">বিক্রয়মূল্যে স্টক</div></div></div>
       <div class="sc"><div class="si r">⚠️</div><div><div class="sv r">${D.prods.filter(p=>p.qt<=p.ro).length}</div><div class="sl">কম স্টক</div></div></div></div>
     <div class="card"><div class="ct">📊 পণ্যভিত্তিক স্টক</div>
       <button class="btn btn-ghost btn-sm" onclick="exportPDF()" style="margin-bottom:8px;">📄 PDF Export</button>
       <table class="rtb"><thead><tr><th>পণ্য</th><th>কোড</th><th>স্টক</th><th>মূল্য</th></tr></thead><tbody>
       ${D.prods.map(p=>{let ex='';if(p.ex){const[y,m]=p.ex.split('-').map(Number);const df=(y*12+m)-nym;if(df<0)ex=' 🔴';else if(df<=3)ex=' 🟡';}
-      return`<tr><td>${p.n}${ex}<br><span style="font-size:9.5px;color:var(--TXL);">${p.co||''}</span></td><td style="font-family:'Poppins',sans-serif;font-size:10.5px;">${p.code||'-'}</td><td style="${p.qt<=p.ro?'color:var(--RED);font-weight:700;':''}">${p.qt}</td><td>₹${p.se}</td></tr>`;}).join('')}
+      return`<tr><td>${p.n}${ex}<br><span style="font-size:9.5px;color:var(--TXL);">${p.co||''}</span></td><td style="font-family:'Poppins',sans-serif;font-size:10.5px;">${p.code||'-'}</td><td style="${p.qt<=p.ro?'color:var(--RED);font-weight:700;':''}">${p.qt}</td><td>${getCur()}${p.se}</td></tr>`;}).join('')}
       </tbody></table></div>`;
   }else if(repT==='pur'){
     el.innerHTML=`<button class="btn btn-p" style="margin-bottom:10px;" onclick="openP('purMo')">📥 নতুন ক্রয়</button>
     <div class="card"><div class="ct">📥 ক্রয় ইতিহাস</div>
       ${D.purs.length?`<table class="rtb"><thead><tr><th>তারিখ</th><th>পণ্য</th><th>পরিমাণ</th><th>মোট</th></tr></thead><tbody>
-      ${D.purs.slice(-20).reverse().map(p=>`<tr><td style="font-size:10.5px;">${p.dt||'-'}</td><td>${p.pn}<br><span style="font-size:9.5px;color:var(--TXL);">${p.sup||''}</span></td><td>${p.qt}</td><td style="font-weight:700;color:var(--P);">₹${p.tot.toFixed(0)}</td></tr>`).join('')}
+      ${D.purs.slice(-20).reverse().map(p=>`<tr><td style="font-size:10.5px;">${p.dt||'-'}</td><td>${p.pn}<br><span style="font-size:9.5px;color:var(--TXL);">${p.sup||''}</span></td><td>${p.qt}</td><td style="font-weight:700;color:var(--P);">${getCur()}${p.tot.toFixed(0)}</td></tr>`).join('')}
       </tbody></table>`:'<div class="empty"><div class="eic">📥</div><p>কোনো ক্রয় নেই</p></div>'}</div>
     <div style="height:10px;"></div>`;
   }
@@ -3364,11 +3366,11 @@ function renderRep(){
 function openPurForProd(id){openP('purMo');setTimeout(()=>{document.getElementById('purProd').value=id;},100);}
 function popPurProds(){document.getElementById('purProd').innerHTML='<option value="">-- পণ্য --</option>'+D.prods.map(p=>`<option value="${p.id}">${p.n} (${p.qt})</option>`).join('');document.getElementById('purDt').value=new Date().toISOString().split('T')[0];}
 function savePur(){
-  const pid=document.getElementById('purProd').value;const qt=parseInt(document.getElementById('purQt').value)||0;
+  const pid=document.getElementById('purProd').value;const qt=_rnd(document.getElementById('purQt').value);
   const pr=parseFloat(document.getElementById('purPr').value)||0;const sup=document.getElementById('purSup').value;const dt=document.getElementById('purDt').value;
   if(!pid||qt<=0){toast('⚠️ পণ্য ও পরিমাণ দিন');return;}
   const p=D.prods.find(x=>x.id===pid);if(!p)return;
-  p.qt+=qt;if(pr>0)p.pu=pr;
+  p.qt=_rnd(p.qt+qt);if(pr>0)p.pu=pr;
   D.purs.push({id:uid(),pn:p.n,qt,pr,tot:qt*(pr||p.pu),sup,dt});
   act('📥',`ক্রয়: ${p.n} · ${qt} টি`);saveD();closeP('purMo');renderInv();renderDash();toast(`✅ ${qt} টি ${p.n} যোগ হয়েছে`);
   ['purQt','purPr','purSup'].forEach(i=>{var el=document.getElementById(i);if(el)el.value='';});
@@ -3471,7 +3473,7 @@ function processImportRows(rows,src){
     <table class="rtb"><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>দাম</th><th>Status</th></tr></thead><tbody>
     ${pendingImport.map(it=>`<tr style="${it.isDup?'background:var(--ORGL);':''}">
       <td><div style="font-weight:600;font-size:11.5px;">${it.name}</div><div style="font-size:10px;color:var(--TXL);">${it.co}</div></td>
-      <td>${it.qt}</td><td>₹${it.se}</td>
+      <td>${it.qt}</td><td>${getCur()}${it.se}</td>
       <td><span style="font-size:10px;font-weight:600;color:${it.isDup?'var(--ORG)':'var(--GRN)'};">${it.isDup?'🔄 Update':'✨ নতুন'}</span></td>
     </tr>`).join('')}
     </tbody></table></div>`;
@@ -3516,8 +3518,8 @@ function exportPDF(){
       <td style="font-weight:600;">${p.n}<br><span style="font-size:10px;color:#7a92a8;">${p.co||''}</span></td>
       <td style="font-family:'Courier New';font-size:11px;">${p.code||'-'}</td>
       <td style="font-weight:600;${qColor}">${p.qt}</td>
-      <td>₹${p.se}</td>
-      <td>₹${p.mr}</td>
+      <td>${getCur()}${p.se}</td>
+      <td>${getCur()}${p.mr}</td>
       <td style="${expColor}">${p.ex||'-'}</td>
       <td style="font-size:10px;">${p.cmp||''}</td>
     </tr>`;
@@ -3553,7 +3555,7 @@ function exportPDF(){
   </div>
   <div class="stats">
     <div class="stat"><div class="v">${D.prods.length}</div><div class="l">মোট পণ্য</div></div>
-    <div class="stat"><div class="v">₹${totV.toFixed(0)}</div><div class="l">ক্রয়মূল্যে স্টক</div></div>
+    <div class="stat"><div class="v">${getCur()}${totV.toFixed(0)}</div><div class="l">ক্রয়মূল্যে স্টক</div></div>
     <div class="stat"><div class="v" style="color:#DC3545">${out}</div><div class="l">স্টক শেষ</div></div>
     <div class="stat"><div class="v" style="color:#e67e00">${low}</div><div class="l">কম স্টক</div></div>
   </div>
@@ -3563,8 +3565,8 @@ function exportPDF(){
     <tfoot><tr style="background:#e8f1fd;">
       <td colspan="3" style="font-weight:700;font-size:11px;">মোট স্টক মূল্য</td>
       <td style="font-weight:700;">—</td>
-      <td style="font-weight:700;color:#0B5ED7;">₹${selV.toFixed(0)}</td>
-      <td colspan="3" style="font-size:10px;color:#7a92a8;">ক্রয়মূল্যে: ₹${totV.toFixed(0)}</td>
+      <td style="font-weight:700;color:#0B5ED7;">${getCur()}${selV.toFixed(0)}</td>
+      <td colspan="3" style="font-size:10px;color:#7a92a8;">ক্রয়মূল্যে: ${getCur()}${totV.toFixed(0)}</td>
     </tr></tfoot>
   </table>
   <div class="footer">${getShopName()} · ${getShopAddr2()||getShopAddr1()} · এই রিপোর্ট ${now.toLocaleDateString('en-IN')} তারিখে তৈরি করা হয়েছে</div>
@@ -3576,8 +3578,7 @@ function exportPDF(){
       setTimeout(()=>window.print(),500);
     });
   <\/script>
-  
-</body></html>`;
+  </body></html>`;
 
   printViaIframe(html);
   toast('📄 PDF প্রিভিউ খুলছে...');
@@ -3628,17 +3629,17 @@ function quickCloseBackup(){
   toast('🏪 দোকান বন্ধ Backup শুরু হচ্ছে...', 2000);
   setTimeout(function(){
     if(email && email.includes('@')){
-      var subject = encodeURIComponent('🏪 My Medical বাংলা — দোকান বন্ধ Backup '+dateStr);
+      var subject = encodeURIComponent('🏪 My Medical Pro — দোকান বন্ধ Backup '+dateStr);
       var prods = D.prods ? D.prods.length : 0;
       var bills = D.bills ? D.bills.length : 0;
       var custs = D.custs ? D.custs.length : 0;
       var todaySale = 0;
-      if(D.bills){ D.bills.forEach(function(b){ if(b.date && b.date.slice(0,10)===dateStr){ todaySale += (parseFloat(b.total)||0); } }); }
+      if(D.bills){ D.bills.forEach(function(b){ if((b.dt||'').slice(0,10)===dateStr){ todaySale += (parseFloat(b.tot)||0)-(parseFloat(b.retAmt)||0); } }); }
       var body = encodeURIComponent(
-        '🏥 My Medical বাংলা — দোকান বন্ধ Backup\n'
+        '🏥 My Medical Pro — দোকান বন্ধ Backup\n'
         +'📅 তারিখ: '+dateStr+'\n\n'
         +'📊 আজকের রিপোর্ট:\n'
-        +'💰 আজকের বিক্রয়: ৳'+todaySale.toFixed(0)+'\n'
+        +'💰 আজকের বিক্রয়: '+getCur()+todaySale.toFixed(0)+'\n'
         +'📦 মোট পণ্য: '+prods+' টি\n'
         +'🧾 মোট বিল: '+bills+' টি\n'
         +'👥 কাস্টমার: '+custs+' জন\n\n'
@@ -3710,14 +3711,6 @@ function autoFillMed(force=false){
 async function _doAutoFill(name){
   const st=document.getElementById('autoFillStatus');
   st.style.display='block';
-
-  if(!getApiKey()){
-    st.innerHTML='⚠️ AI Fill কাজ করতে <b>API Key</b> লাগবে। সেটিং পেজে গিয়ে API Key যোগ করুন।';
-    st.style.color='var(--ORG)';
-    setTimeout(()=>{st.style.display='none';st.style.color='var(--P)';},5000);
-    return;
-  }
-
   st.innerHTML='<span style="display:inline-flex;align-items:center;gap:5px;"><span class="ai-spin">⏳</span> AI তথ্য খুঁজছে...</span>';
 
   // ── 1. Fetch medicine info ──
@@ -3726,12 +3719,12 @@ async function _doAutoFill(name){
       method:'POST',
       headers:(function(){var h={'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};var k=getApiKey();if(k)h['x-api-key']=k;return h;})(),
       body:JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-20250514',
         max_tokens:600,
-        system:'You are a pharmaceutical database assistant. Always respond ONLY with valid JSON, no markdown, no extra text.',
-        messages:[{role:'user',content:`Medicine/product name: "${name}"
-Provide pharmaceutical information in this EXACT JSON format only:
-{"company":"manufacturer name","composition":"active ingredients with strength","uses":"Bengali description 1-2 sentences","doseA":"Adult dose in Bengali","doseC":"Child dose in Bengali"}
+        system:'You are a product database assistant for a small shop. Always respond ONLY with valid JSON, no markdown, no extra text.',
+        messages:[{role:'user',content:`Business type: ${getBiz().q}. Product name: "${name}"
+Provide product information in this EXACT JSON format only:
+{"company":"brand or manufacturer","composition":"key ingredients, specs or size","uses":"Bengali description 1-2 sentences","doseA":"${getBiz().showMedical?'Adult dose in Bengali':''}","doseC":"${getBiz().showMedical?'Child dose in Bengali':''}"}
 If unknown use "". Reply JSON only.`}]
       })
     });
@@ -3772,11 +3765,8 @@ If unknown use "". Reply JSON only.`}]
       const resetMsg=e.message.replace('RATELIMIT:','');
       st.innerHTML='⏱️ AI limit শেষ'+resetMsg+' — নিজে পূরণ করুন';
       st.style.color='var(--ORG)';
-    }else if(e.message&&(e.message.toLowerCase().includes('auth')||e.message.toLowerCase().includes('key')||e.message.includes('401'))){
-      st.innerHTML='❌ API Key ভুল বা মেয়াদ শেষ — সেটিং-এ গিয়ে ঠিক করুন।';
-      st.style.color='var(--RED)';
     }else{
-      st.innerHTML='❌ AI তথ্য আনতে পারেনি। ইন্টারনেট/API Key চেক করুন।';
+      st.innerHTML='❌ AI তথ্য আনতে পারেনি।';
       st.style.color='var(--RED)';
     }
     setTimeout(()=>{st.style.display='none';st.style.color='var(--P)';},5000);
@@ -3797,7 +3787,7 @@ If unknown use "". Reply JSON only.`}]
       method:'POST',
       headers:(function(){var h={'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};var k=getApiKey();if(k)h['x-api-key']=k;return h;})(),
       body:JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-20250514',
         max_tokens:400,
         tools:[{"type":"web_search_20250305","name":"web_search"}],
         system:'You are a medicine image finder. After searching, reply ONLY with JSON: {"imageUrl":"URL"} — no other text.',
@@ -3953,7 +3943,7 @@ async function _doDiseaseFill(name){
       method:'POST',
       headers:(function(){var h={'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};var k=getApiKey();if(k)h['x-api-key']=k;return h;})(),
       body:JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-20250514',
         max_tokens:800,
         system:'You are a medical information assistant. Respond ONLY in valid JSON, no markdown.',
         messages:[{role:'user',content:'Disease: "'+name+'"\nReply ONLY in JSON:\n{"symptoms":["লক্ষণ ১","লক্ষণ ২","লক্ষণ ৩","লক্ষণ ৪","লক্ষণ ৫"],"medicines":[{"name":"ওষুধের নাম","use":"কী কাজে লাগে","dose":"dose বাংলায়"}]}\nAll Bengali.'}]
@@ -4067,7 +4057,7 @@ function _addMedFieldWith(name,use,dose){
   div.style.cssText='background:var(--BG);border-radius:9px;padding:9px;margin-bottom:8px;border:1px solid var(--BD);';
   div.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:6px;">'
     +'<span style="font-size:11px;font-weight:700;color:var(--P);">💊 ওষুধ</span>'
-    +'<button onclick="this.closest(\'div[style]\').remove()" style="background:var(--REDL);color:var(--RED);border:none;border-radius:5px;padding:2px 7px;font-size:11px;cursor:pointer;">✕</button>'
+    +'<button onclick="this.closest(\'.med-row\').remove()" style="background:var(--REDL);color:var(--RED);border:none;border-radius:5px;padding:2px 7px;font-size:11px;cursor:pointer;">✕</button>'
     +'</div>'
     +'<input class="fi" placeholder="ওষুধের নাম" value="'+name+'" style="margin-bottom:5px;font-size:12.5px;" data-field="name">'
     +'<input class="fi" placeholder="কী কাজে লাগে" value="'+use+'" style="margin-bottom:5px;font-size:12.5px;" data-field="use">'
@@ -4176,7 +4166,7 @@ async function calcDose(){
       method:'POST',
       headers:(function(){var h={'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};var k=getApiKey();if(k)h['x-api-key']=k;return h;})(),
       body:JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-20250514',
         max_tokens:500,
         system:'You are a pharmacist assistant. Respond ONLY in valid JSON, no markdown, no extra text.',
         messages:[{role:'user',content:'Medicine: "'+medName+'", Patient age: '+age+' '+unit+'\nReply ONLY in JSON:\n{"dose":"dose পরিমাণ","frequency":"দিনে কতবার","timing":"কখন খাবেন","duration":"কতদিন","warning":"সতর্কতা","ageGroup":"শিশু/কিশোর/প্রাপ্তবয়স্ক/বৃদ্ধ"}\nAll values in Bengali.'}]
@@ -4263,6 +4253,7 @@ function onRxImgSelected(inp){
   var reader = new FileReader();
   reader.onload = function(e){
     _rxImageB64 = e.target.result; // full data URL
+    _compressImg(e.target.result,1280,.72,function(d){_rxImageB64=d;var im=document.getElementById('rxPreviewImg');if(im)im.src=d;});
     document.getElementById('rxPreviewImg').src = _rxImageB64;
     document.getElementById('rxPreview').style.display = 'block';
     document.getElementById('rxUploadArea').style.display = 'none';
@@ -4309,7 +4300,7 @@ async function readPrescription(){
     var res = await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST', headers:headers,
       body: JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-20250514',
         max_tokens:1200,
         messages:[{
           role:'user',
@@ -4549,7 +4540,7 @@ function _doDashSearch(q){
         +'<div style="font-size:10.5px;color:var(--TXL);">'+(p.co||'')+(p.cmp?' · '+p.cmp:'')+'</div>'
       +'</div>'
       +'<div style="text-align:right;flex-shrink:0;">'
-        +'<div style="font-size:13px;font-weight:700;color:var(--P);">₹'+p.se+'</div>'
+        +'<div style="font-size:13px;font-weight:700;color:var(--P);">'+getCur()+p.se+'</div>'
         +'<div style="font-size:10.5px;font-weight:600;color:'+sc+';">'+st+'</div>'
       +'</div>'
     +'</div>';
@@ -4562,7 +4553,7 @@ function _doDashSearch(q){
     html+='<div style="font-size:11px;font-weight:700;color:var(--ORG);margin-bottom:6px;">⚠️ "'+q+'" নেই — একই Composition-এর বিকল্প ('+sameComp.length+'টি)</div>';
     sameComp.forEach(function(p){ html+=prodCard(p,'var(--ORGL)','var(--ORG)'); });
   } else {
-    var gUrl='https://www.google.com/search?q='+encodeURIComponent(q+' medicine Bangladesh tablet price');
+    var gUrl='https://www.google.com/search?q='+encodeURIComponent(q+' '+(typeof getBiz==='function'?getBiz().q:'price')+' price');
     html='<div style="text-align:center;padding:12px 8px;">'
       +'<div style="font-size:28px;margin-bottom:6px;">🔎</div>'
       +'<div style="font-size:13px;font-weight:700;color:var(--TX);margin-bottom:4px;">"'+q+'" স্টকে নেই</div>'
@@ -4583,7 +4574,7 @@ function _doDashSearch(q){
 
 function goToProduct(el){
   var id = el.dataset.pid;
-  goP('inv', document.querySelectorAll('.nb')[1]);
+  goP('inv', document.querySelectorAll('.nb')[2]);
   setTimeout(function(){
     var p = D.prods.find(function(x){return x.id===id;});
     if(p){ document.getElementById('invSrch').value = p.n; renderInv(); }
@@ -4591,7 +4582,7 @@ function goToProduct(el){
 }
 
 function addNewMed(name){
-  goP('inv', document.querySelectorAll('.nb')[1]);
+  goP('inv', document.querySelectorAll('.nb')[2]);
   setTimeout(function(){
     openAdd();
     setTimeout(function(){
@@ -4811,7 +4802,7 @@ function renderDash2(){
   // Weekly chart
   const days=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
   const wd=[],wl=[];
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];wd.push(D.bills.filter(b=>b.dt===ds).reduce((s,b)=>s+b.tot,0));wl.push(days[d.getDay()]);}
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];wd.push(D.bills.filter(b=>b.dt===ds).reduce((s,b)=>s+_net(b),0));wl.push(days[d.getDay()]);}
   const mx=Math.max(...wd,1);
   const wkEl=document.getElementById('wkChart');
   const wlEl=document.getElementById('wkLbls');
@@ -4821,14 +4812,14 @@ function renderDash2(){
   const td=new Date().toISOString().split('T')[0];
   const monStart=new Date();monStart.setDate(1);
   const monStr=monStart.toISOString().split('T')[0];
-  const todSales=D.bills.filter(b=>b.dt===td).reduce((s,b)=>s+b.tot,0);
-  const monSales=D.bills.filter(b=>b.dt>=monStr).reduce((s,b)=>s+b.tot,0);
-  const totSales=D.bills.reduce((s,b)=>s+b.tot,0);
+  const todSales=D.bills.filter(b=>b.dt===td).reduce((s,b)=>s+_net(b),0);
+  const monSales=D.bills.filter(b=>b.dt>=monStr).reduce((s,b)=>s+_net(b),0);
+  const totSales=D.bills.reduce((s,b)=>s+_net(b),0);
   const sumEl=document.getElementById('dash2Summary');
   if(sumEl) sumEl.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">'
-    +'<div style="background:var(--GRNL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--GRN);">₹'+todSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">আজ</div></div>'
-    +'<div style="background:var(--PLL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--P);">₹'+monSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">এই মাস</div></div>'
-    +'<div style="background:var(--ORGL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--ORG);">₹'+totSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">মোট</div></div>'
+    +'<div style="background:var(--GRNL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--GRN);">'+getCur()+todSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">আজ</div></div>'
+    +'<div style="background:var(--PLL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--P);">'+getCur()+monSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">এই মাস</div></div>'
+    +'<div style="background:var(--ORGL);border-radius:9px;padding:10px 5px;"><div style="font-size:18px;font-weight:700;color:var(--ORG);">'+getCur()+totSales.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">মোট</div></div>'
     +'</div>';
   renderBillHistory();
   const dAct2=document.getElementById('dAct2');
@@ -5057,12 +5048,11 @@ function calcBtn2(v){
 // DUE REMINDER — WhatsApp & SMS
 // ════════════════════════════
 function _buildDueMsg(c){
-  var cb=D.bills.filter(function(b){return b.cp===c.p&&b.pay==='credit';});
-  var due=cb.reduce(function(s,b){return s+b.tot;},0);
+  var due=_custDue(c.p);
   var meds=(c.meds||[]).slice(0,3).join(', ');
   var msg='🏥 *'+getShopName()+'*\n📍 '+(getShopAddr2()||getShopAddr1())+'\n━━━━━━━━━━━━━━━━\n';
   msg+='🙏 প্রিয় *'+c.n+'* ভাই/আপা,\n\n';
-  if(due>0) msg+='আপনার বাকি রয়েছে: *💰 ₹'+due.toFixed(0)+'*\n\n';
+  if(due>0) msg+='আপনার বাকি রয়েছে: *💰 '+getCur()+due.toFixed(0)+'*\n\n';
   if(c.rm) msg+='📅 ওষুধ নেওয়ার সময় হয়েছে।\n';
   if(meds) msg+='💊 ওষুধ: '+meds+'\n';
   msg+='\nদয়া করে দোকানে আসুন। 🙏 ধন্যবাদ!';
@@ -5201,7 +5191,7 @@ function sendBackupWhatsApp(){
 
   // Then open WhatsApp with message
   var date = new Date().toLocaleDateString('bn-IN',{day:'numeric',month:'long',year:'numeric'});
-  var msg = '🏥 My Medical বাংলা Backup\n'
+  var msg = '🏥 My Medical Pro Backup\n'
     +'📅 '+date+'\n'
     +'📦 পণ্য: '+D.prods.length+' টি\n'
     +'🧾 বিল: '+D.bills.length+' টি\n'
@@ -5281,9 +5271,9 @@ function sendBackupEmail(){
 
   // Step 2: Open email app with short message (no data in body)
   var date=new Date().toLocaleDateString('bn-IN',{year:'numeric',month:'long',day:'numeric'});
-  var subject=encodeURIComponent('My Medical বাংলা Backup - '+new Date().toISOString().slice(0,10));
+  var subject=encodeURIComponent('My Medical Pro Backup - '+new Date().toISOString().slice(0,10));
   var body=encodeURIComponent(
-    'My Medical বাংলা Backup\n'
+    'My Medical Pro Backup\n'
     +'তারিখ: '+date+'\n'
     +'মোট পণ্য: '+D.prods.length+' টি\n'
     +'মোট বিল: '+D.bills.length+' টি\n'
@@ -5357,7 +5347,7 @@ async function photoAutoFill(inp){
       var res=await fetch('https://api.anthropic.com/v1/messages',{
         method:'POST',headers:headers,
         body:JSON.stringify({
-          model:'claude-sonnet-4-6',
+          model:'claude-sonnet-4-20250514',
           max_tokens:800,
           messages:[{
             role:'user',
@@ -5499,8 +5489,9 @@ function renderBillHistory(){
         +(b.it&&b.it.length?'<div style="font-size:10px;color:var(--TXL);margin-top:2px;">'+b.it.slice(0,2).map(function(i){return i.n+'×'+i.qt;}).join(', ')+(b.it.length>2?' ...':'')+'</div>':'')
       +'</div>'
       +'<div style="text-align:right;">'
-        +'<div style="font-size:15px;font-weight:800;color:var(--P);">₹'+b.tot.toFixed(0)+'</div>'
+        +'<div style="font-size:15px;font-weight:800;color:var(--P);">'+getCur()+b.tot.toFixed(0)+'</div>'
         +(b.pay==='credit'?'<div style="font-size:9.5px;background:var(--REDL);color:var(--RED);border-radius:5px;padding:1px 5px;margin-top:2px;">বাকি</div>':'')
+        +(b.retAmt?'<div style="font-size:9.5px;background:var(--ORGL);color:var(--ORG);border-radius:5px;padding:1px 5px;margin-top:2px;">Returned '+getCur()+b.retAmt.toFixed(0)+'</div>':'')
       +'</div>'
     +'</div>';
     div.onclick=function(){_showBillDetail(b);};
@@ -5522,9 +5513,9 @@ function _showBillDetail(b){
   msg+='কাস্টমার: '+(b.cn||'-')+(b.cp?' ('+b.cp+')':'')+'\n';
   msg+='পেমেন্ট: '+(b.pay==='cash'?'নগদ':b.pay==='upi'?'UPI':'বাকি')+'\n\n';
   if(b.it&&b.it.length){
-    b.it.forEach(function(i){msg+=i.n+' × '+i.qt+' = ₹'+(i.qt*i.pr).toFixed(0)+'\n';});
+    b.it.forEach(function(i){msg+=i.n+' × '+i.qt+' = '+getCur()+(i.qt*i.pr).toFixed(0)+'\n';});
   }
-  msg+='\nমোট: ₹'+b.tot.toFixed(0);
+  msg+='\nমোট: '+getCur()+b.tot.toFixed(0);
   _showConfirm('🧾 '+msg, function(){
     D.bills=D.bills.filter(function(x){return x.id!==b.id;});
     saveD();renderBillHistory();renderDash();
@@ -5654,7 +5645,7 @@ function renderTodayOrders(){
   if(!_todayOrders.length){
     el.innerHTML='<div style="text-align:center;padding:12px;color:#d97706;font-size:12px;">📝 কোনো order নেই — উপরে যোগ করুন</div>';
     var tv=document.getElementById('todayOrdTotalVal');
-    if(tv) tv.textContent='₹0';
+    if(tv) tv.textContent=getCur()+'0';
     return;
   }
   el.innerHTML='';
@@ -5680,8 +5671,8 @@ function renderTodayOrders(){
       +'<div style="font-size:10.5px;color:#b45309;margin-top:2px;">'
         +(dispType?'<span style="background:#fef3c7;border-radius:4px;padding:1px 5px;margin-right:4px;">'+dispType+'</span>':'')
         +'Qty: <b>'+o.qty+'</b>'
-        +(o.mrp>0?' &nbsp;|&nbsp; MRP: <b>₹'+o.mrp+'</b>':'')
-        +(itemTotal>0?' &nbsp;|&nbsp; মোট: <b>₹'+itemTotal.toFixed(0)+'</b>':'')
+        +(o.mrp>0?' &nbsp;|&nbsp; MRP: <b>'+getCur()+o.mrp+'</b>':'')
+        +(itemTotal>0?' &nbsp;|&nbsp; মোট: <b>'+getCur()+itemTotal.toFixed(0)+'</b>':'')
       +'</div>';
 
     var del=document.createElement('button');
@@ -5696,7 +5687,7 @@ function renderTodayOrders(){
 
   // Update total
   var tv=document.getElementById('todayOrdTotalVal');
-  if(tv) tv.textContent='₹'+total.toFixed(0);
+  if(tv) tv.textContent=''+getCur()+total.toFixed(0);
   var tb=document.getElementById('todayOrdTotal');
   if(tb) tb.style.display=total>0?'flex':'none';
 
@@ -5738,10 +5729,10 @@ function _buildOrderHTML(){
     +".footer{margin-top:16px;font-size:11px;color:#92400e;text-align:center;padding-top:10px;border-top:1px dashed #fcd34d;}";
   return "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>"+css+"</style></head><body>"
     +"<h2>"+getShopName()+"</h2>"
-    +"<h3>"+String.fromCharCode(2486,2453,2509,2468,2495,2474,2497,2480)+", "+String.fromCharCode(2478,2497,2480,2509,2486,2495,2470,2494,2476,2494,2470)+"  ·  "+date+"</h3>"
+    +"<h3>"+(getShopAddr2()||getShopAddr1())+"  ·  "+date+"</h3>"
     +"<table><thead><tr><th>#</th><th>Items</th><th>Type</th><th>Qty</th></tr></thead><tbody>"+rows+"</tbody></table>"
     +"<div class=\"footer\">Total: "+_todayOrders.length+" items</div>"
-    +"\n</body></html>";
+    +"</body></html>";
 }
 
 function shareOrderPDF(){
@@ -6197,7 +6188,7 @@ async function btTestPrint(){
   buf=buf.concat(_encodeStr(_center('TEST PRINT OK',cols)));buf.push(LF);
   buf=buf.concat(_encodeStr(_center(new Date().toLocaleString('en-IN'),cols)));buf.push(LF);
   buf=buf.concat(_encodeStr(_divider(cols,'=')));buf.push(LF);
-  buf=buf.concat(_encodeStr(_center('My Medical বাংলা',cols)));buf.push(LF);
+  buf=buf.concat(_encodeStr(_center('My Medical Pro',cols)));buf.push(LF);
   buf=buf.concat(_escPos_feed(4));
   buf=buf.concat(_escPos_cut());
   try{
@@ -6370,11 +6361,11 @@ setTimeout(function(){
   <input id="qbInput" type="hidden" value="">
 
   <!-- ── CALCULATOR PAD ── -->
-  <div style="flex:1;background:#1a2744;display:grid;grid-template-rows:repeat(7,1fr);padding:8px 8px calc(var(--NAV)+8px);gap:6px;">
+  <div style="flex:1;background:#1a2744;display:grid;grid-template-rows:repeat(6,1fr);padding:8px 8px calc(var(--NAV)+8px);gap:6px;">
 
     <!-- Row 1: action buttons -->
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;">
-      <button onclick="qbClear()" style="background:#2d1117;color:#ff6b6b;border:1px solid #ff6b6b44;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;">🗑 Delete</button>
+      <button onclick="qbClear()" style="background:#2d1117;color:#ff6b6b;border:1px solid #ff6b6b44;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;">🗑 Delite</button>
       <button onclick="qbSaveBill()" style="background:#0d2818;color:#4ade80;border:1px solid #4ade8044;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;">✅ সেভ</button>
       <button onclick="qbPrint()" style="background:#1a2744;color:#93c5fd;border:1px solid #93c5fd44;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;">🖨️ Print</button>
       <button onclick="qbShare()" style="background:#064e3b;color:#6ee7b7;border:1px solid #6ee7b744;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;">📤 Share</button>
@@ -6412,11 +6403,6 @@ setTimeout(function(){
       <button onclick="qbCalcPress('C')" style="background:#1e3a5f;color:#93c5fd;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;">C</button>
     </div>
 
-    <!-- Row 6: = (confirm & add amount) -->
-    <div style="display:grid;grid-template-columns:1fr;">
-      <button onclick="qbAdd()" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer;">=</button>
-    </div>
-
   </div>
 </div>
 </div>
@@ -6444,6 +6430,7 @@ function qbCalcPress(k){
   if(inp) inp.value = qbCurrentInput;
 }
 // Override qbAdd to use calculator display
+var _origQbAdd = qbAdd;
 qbAdd = function(){
   var val = parseFloat(qbCurrentInput);
   if(!val || val<=0){ toast('⚠️ সঠিক পরিমাণ লিখুন'); return; }
@@ -6619,8 +6606,8 @@ function toggleBSItemList(){
 
 function applyBulkStock(){
   var globalVal=bsMode==='add'
-    ? parseInt(document.getElementById('bsAddQty').value)||0
-    : parseInt(document.getElementById('bsSetQty').value);
+    ? parseFloat(document.getElementById('bsAddQty').value)||0
+    : parseFloat(document.getElementById('bsSetQty').value);
   var hasGlobal = bsMode==='add' ? globalVal>0 : document.getElementById('bsSetQty').value!=='';
   if(!hasGlobal){
     // check if all items have override
@@ -6631,7 +6618,7 @@ function applyBulkStock(){
   invSelectedIds.forEach(function(id){
     var p=D.prods.find(function(x){return x.id===id;});
     if(!p) return;
-    var overrideVal=bsItemOverrides[id]!==undefined&&bsItemOverrides[id]!==''?parseInt(bsItemOverrides[id]):null;
+    var overrideVal=bsItemOverrides[id]!==undefined&&bsItemOverrides[id]!==''?parseFloat(bsItemOverrides[id]):null;
     var val=overrideVal!==null?overrideVal:globalVal;
     if(bsMode==='add'){
       p.qt=(p.qt||0)+val;
@@ -6650,6 +6637,10 @@ function applyBulkStock(){
   toast('✅ '+updated+' টি পণ্যের স্টক আপডেট হয়েছে');
 }
 // =================================
+// ===== BULK STOCK UPDATE =====
+var bsMode='add';
+var bsItemOverrides={};
+
 // ===== RESET FUNCTIONS =====
 function resetWeeklySales(){
   _showConfirm('⚠️ এই সপ্তাহের সব বিক্রয় মুছে ফেলবেন?', function(){
@@ -6701,4 +6692,666 @@ function resetAllBills(){
   <button class="btn btn-p" onclick="saveOrderContact()">💾 সংরক্ষণ করুন</button>
 </div></div>
 
-</body></html>
+<!-- Hidden file input used by Photo AI Fill -->
+<input type="file" id="pImgAI" accept="image/*" capture="environment" style="display:none" onchange="photoAutoFill(this)">
+
+<!-- Voice billing banner -->
+<div id="voiceBillBanner" style="display:none;position:fixed;top:85px;left:12px;right:12px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-radius:12px;padding:12px 14px;z-index:450;box-shadow:0 4px 16px rgba(220,38,38,.4);">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <div style="font-size:13px;font-weight:700;">🎤 Voice billing is on</div>
+      <div id="voiceBillHint" style="font-size:11px;opacity:.9;margin-top:2px;">Say the product name...</div>
+    </div>
+    <button onclick="stopVoiceBill()" style="background:rgba(255,255,255,.25);border:none;border-radius:7px;color:#fff;padding:6px 11px;font-size:12px;cursor:pointer;">Stop</button>
+  </div>
+</div>
+
+<!-- Expense modal -->
+<div class="mo" id="mo-addExp"><div class="md">
+  <div class="mh"><div class="mt">💸 Add Expense</div><button class="mcl" onclick="closeP('addExp')">✕</button></div>
+  <div class="fg"><label class="fl">Description *</label><input class="fi" id="expTitle" placeholder="e.g. Shop rent, electricity, tea..."></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Amount *</label><input class="fi" type="number" step="any" min="0" id="expAmt" placeholder="0"></div>
+    <div class="fg"><label class="fl">Category</label>
+      <select class="fs" id="expCat">
+        <option value="Rent">🏠 Rent</option>
+        <option value="Utilities">⚡ Electricity / Internet</option>
+        <option value="Salary">👷 Staff salary</option>
+        <option value="Transport">🚚 Transport</option>
+        <option value="Other">☕ Other</option>
+      </select>
+    </div>
+  </div>
+  <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="expDt"></div>
+  <button class="btn btn-p" onclick="saveExpense()">💾 Save Expense</button>
+</div></div>
+
+<script>
+(function(){
+  // ── Settings card: business type + currency ──
+  function injectUI(){
+    var setPg=document.getElementById('pg-set');
+    if(setPg && !document.getElementById('bizConfigCard')){
+      var card=document.createElement('div');
+      card.id='bizConfigCard'; card.className='card';
+      card.style.cssText='border:1.5px solid var(--P);margin-bottom:12px;';
+      var opts=Object.keys(BIZ_PRESETS).map(function(k){return '<option value="'+k+'">'+BIZ_PRESETS[k].icon+' '+BIZ_PRESETS[k].name+'</option>';}).join('');
+      card.innerHTML='<div class="ct">🏢 Business Type & Currency</div>'
+        +'<div class="fr"><div class="fg"><label class="fl">Business type</label><select class="fs" id="bizTypeSel" onchange="applyBusinessMode(this.value)">'+opts+'</select></div>'
+        +'<div class="fg"><label class="fl">Currency</label><select class="fs" id="shopCurSel" onchange="changeShopCurrency(this.value)">'
+        +'<option value="₹">₹ (INR)</option><option value="৳">৳ (BDT)</option><option value="$">$ (USD)</option></select></div></div>'
+        +'<div style="font-size:10.5px;color:var(--TXL);">Changing the business type updates form labels, units and tabs.</div>';
+      setPg.insertBefore(card,setPg.firstChild);
+      document.getElementById('bizTypeSel').value=getBizType();
+      document.getElementById('shopCurSel').value=getCur();
+    }
+    var dash2=document.getElementById('pg-dash2');
+    if(dash2 && !document.getElementById('expCard')){
+      var e=document.createElement('div'); e.id='expCard'; e.className='card';
+      e.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
+        +'<div class="ct" style="margin-bottom:0;color:var(--RED);">💸 Daily Expenses</div>'
+        +'<button onclick="openAddExp()" style="background:var(--RED);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">+ Add</button></div>'
+        +'<div id="expSummaryRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"></div>'
+        +'<div id="expList"></div>';
+      var sum=document.getElementById('dash2Summary'); var sc=sum&&sum.closest('.card');
+      if(sc&&sc.parentNode===dash2) dash2.insertBefore(e,sc.nextSibling); else dash2.appendChild(e);
+    }
+    ['pPu','pSe'].forEach(function(id){var el=document.getElementById(id); if(el&&!el._m){el._m=1;el.addEventListener('input',updateMargin);}});
+  }
+  function updateMargin(){
+    var m=document.getElementById('pMarginInfo'); if(!m) return;
+    var pu=parseFloat(document.getElementById('pPu').value)||0, se=parseFloat(document.getElementById('pSe').value)||0;
+    if(pu>0&&se>0){
+      var d=se-pu, ok=d>=0;
+      m.innerHTML='<span class="margin-badge" style="background:'+(ok?'var(--GRNL)':'var(--REDL)')+';color:'+(ok?'var(--GRN)':'var(--RED)')+';">'
+        +(ok?'💹 Profit: ':'📉 Loss: ')+getCur()+d.toFixed(1)+' ('+((d/pu)*100).toFixed(1)+'%)</span>';
+    } else m.innerHTML='';
+  }
+  function applyCur(){document.querySelectorAll('.cur').forEach(function(s){s.textContent=getCur();});}
+
+  window.changeShopCurrency=function(v){
+    localStorage.setItem('shopCur',v); applyCur();
+    try{renderDash();renderInv();popBillProds();renderDash2();}catch(e){}
+    try{if(document.getElementById('pg-rep')&&document.getElementById('pg-rep').classList.contains('on'))renderRep();}catch(e){}
+    toast('✅ Currency: '+v);
+  };
+
+  window.applyBusinessMode=function(type,silent){
+    if(type) localStorage.setItem('bizType',type);
+    var bz=getBiz();
+    var nbs=document.querySelectorAll('.nb');
+    if(nbs[5]) nbs[5].style.display=bz.showMedical?'':'none';           // Disease tab: pharmacy only
+    var dose=document.getElementById('fg-dose'); if(dose) dose.style.display=bz.showMedical?'':'none';
+    var cl=document.querySelector('#fg-company .fg:nth-child(2) .fl'); if(cl) cl.textContent=bz.varLabel;
+    var pt=document.getElementById('pType'); if(pt) pt.placeholder=bz.types;
+    var u=document.getElementById('pUnit');
+    if(u){var cur=u.value; u.innerHTML=bz.units.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join(''); if(bz.units.indexOf(cur)>=0) u.value=cur;}
+    var ds=document.getElementById('dashSearch');
+    if(ds) ds.placeholder=bz.showMedical?'ওষুধের নাম, composition...':'Search product, brand or details...';
+    var sel=document.getElementById('bizTypeSel'); if(sel) sel.value=getBizType();
+    if(!silent) toast('✅ Business type: '+bz.name);
+  };
+
+  // keep the saved unit when editing / reset it on a new product
+  var _edit=eProdFn;
+  eProdFn=function(id){
+    _edit(id);
+    var p=D.prods.find(function(x){return x.id===id;}), u=document.getElementById('pUnit');
+    if(p&&u){ if(p.unit&&![].some.call(u.options,function(o){return o.value===p.unit;})) u.add(new Option(p.unit,p.unit)); u.value=p.unit||u.options[0].value; }
+    updateMargin();
+  };
+  var _clear=clearProdForm;
+  clearProdForm=function(){
+    _clear();
+    var m=document.getElementById('pMarginInfo'); if(m) m.innerHTML='';
+    var u=document.getElementById('pUnit'); if(u&&u.options.length) u.selectedIndex=0;
+  };
+
+  // ── Expenses ──
+  var today=function(){return new Date().toISOString().split('T')[0];};
+  window.openAddExp=function(){
+    document.getElementById('expTitle').value=''; document.getElementById('expAmt').value='';
+    document.getElementById('expDt').value=today(); openP('addExp');
+  };
+  window.saveExpense=function(){
+    var title=document.getElementById('expTitle').value.trim();
+    var amt=parseFloat(document.getElementById('expAmt').value)||0;
+    if(!title||amt<=0){toast('⚠️ Enter a description and amount');return;}
+    if(!Array.isArray(D.exps)) D.exps=[];
+    D.exps.push({id:uid(),dt:document.getElementById('expDt').value||today(),title:title,amt:amt,cat:document.getElementById('expCat').value});
+    act('💸','Expense: '+title+' '+getCur()+amt);
+    saveD(); closeP('addExp'); renderExps(); toast('✅ Expense saved');
+  };
+  window.delExpense=function(id){
+    D.exps=D.exps.filter(function(x){return x.id!==id;}); saveD(); renderExps(); toast('🗑 Expense deleted');
+  };
+  window.renderExps=function(){
+    var sumEl=document.getElementById('expSummaryRow'), listEl=document.getElementById('expList');
+    if(!sumEl||!listEl) return;
+    if(!Array.isArray(D.exps)) D.exps=[];
+    var td=today(), mo=td.slice(0,7), c=getCur();
+    var sum=function(a){return a.reduce(function(s,e){return s+e.amt;},0);};
+    var tdExp=sum(D.exps.filter(function(e){return e.dt===td;}));
+    var moExp=sum(D.exps.filter(function(e){return (e.dt||'').slice(0,7)===mo;}));
+    // gross profit this month = sale price - purchase price, for items linked to a product (quick bills have no cost, so they are skipped)
+    var gross=0;
+    D.bills.forEach(function(b){
+      if((b.dt||'').slice(0,7)!==mo) return;
+      (b.it||[]).forEach(function(i){var p=D.prods.find(function(x){return x.id===i.pid;}); if(p) gross+=((parseFloat(i.pr)||0)-(p.pu||0))*(parseFloat(i.qt)||0);});
+    });
+    var net=gross-moExp, ok=net>=0;
+    sumEl.innerHTML=
+      '<div style="background:var(--REDL);border-radius:9px;padding:8px;text-align:center;"><div style="font-size:15px;font-weight:800;color:var(--RED);">'+c+tdExp.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">Today · Month: '+c+moExp.toFixed(0)+'</div></div>'
+      +'<div style="background:'+(ok?'var(--GRNL)':'var(--REDL)')+';border-radius:9px;padding:8px;text-align:center;"><div style="font-size:15px;font-weight:800;color:'+(ok?'var(--GRN)':'var(--RED)')+';">'+c+net.toFixed(0)+'</div><div style="font-size:10px;color:var(--TXL);">Net profit this month (after expenses)</div></div>';
+    var rows=D.exps.slice().sort(function(a,b){return (b.dt||'').localeCompare(a.dt||'');}).slice(0,8);
+    listEl.innerHTML=rows.length?rows.map(function(e){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--BD);font-size:12px;">'
+        +'<div><div style="font-weight:600;">'+String(e.title).replace(/</g,'&lt;')+'</div><div style="font-size:10px;color:var(--TXL);">'+e.dt+' · '+e.cat+'</div></div>'
+        +'<div style="display:flex;align-items:center;gap:8px;"><b style="color:var(--RED);">'+c+e.amt+'</b>'
+        +'<button onclick="delExpense(\''+e.id+'\')" style="background:var(--REDL);color:var(--RED);border:none;border-radius:6px;padding:3px 7px;cursor:pointer;">✕</button></div></div>';
+    }).join(''):'<div style="text-align:center;font-size:11.5px;color:var(--TXL);padding:6px;">No expenses yet</div>';
+  };
+  var _rd2=renderDash2;
+  renderDash2=function(){_rd2(); try{applyCur();renderExps();}catch(e){}};
+
+  injectUI(); applyBusinessMode(null,true); applyCur(); try{renderExps();}catch(e){}
+})();
+</script>
+<script>
+// ═══════════ Round 4: fixes + features (all UI text in English) ═══════════
+(function(){
+  'use strict';
+
+  // ---------- helpers ----------
+  window._q = function(s){
+    return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  };
+  function today(){return new Date().toISOString().slice(0,10);}
+  window._net = function(b){ return (b.tot||0)-(b.retAmt||0); };
+  window._expMonth = function(m){
+    return (D.exps||[]).filter(function(x){return (x.dt||'').startsWith(m);}).reduce(function(s,x){return s+(parseFloat(x.amt)||0);},0);
+  };
+  // Cost of goods sold: uses current purchase price of each product (approximation)
+  window._cogs = function(bills){
+    var c=0;
+    bills.forEach(function(b){
+      var k=b.tot>0?_net(b)/b.tot:1;
+      (b.it||[]).forEach(function(i){
+        var p=D.prods.find(function(x){return x.id===i.pid;});
+        var rq=0; (b.rets||[]).forEach(function(r){r.items.forEach(function(ri){if(ri.pid===i.pid)rq+=ri.qt;});});
+        c+=((p&&p.pu)||0)*Math.max(0,(i.qt||0)-rq);
+      });
+    });
+    return c;
+  };
+  window._prodImg = function(){
+    var pv=document.getElementById('pImgPv'), sh=document.getElementById('pImgSh');
+    if(pv && pv.style.display!=='none' && sh && /^(data:|http)/.test(sh.src)) return sh.src;
+    return '';
+  };
+  window._compressImg = function(src,maxW,q,cb){
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var w=im.width,h=im.height,s=Math.min(1,maxW/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        cb(c.toDataURL('image/jpeg',q));
+      }catch(e){cb(src);}
+    };
+    im.onerror=function(){cb(src);};
+    im.src=src;
+  };
+  window._nextBillId = function(){
+    var yy=new Date().getFullYear().toString().slice(2),mx=0;
+    D.bills.forEach(function(b){var m=/^INV-\d{2}(\d+)$/.exec(b.id||'');if(m)mx=Math.max(mx,parseInt(m[1],10));});
+    return 'INV-'+yy+String(mx+1).padStart(4,'0');
+  };
+  window._custDue = function(phone){
+    var tot=0,seen={};
+    (D.dues||[]).forEach(function(d){
+      if(d.p===phone){var bal=getDueBalance(d);if(bal>0)tot+=bal;if(d.billId)seen[d.billId]=1;}
+    });
+    D.bills.forEach(function(b){if(b.cp===phone&&b.pay==='credit'&&!seen[b.id])tot+=_net(b);});
+    return tot;
+  };
+
+  // ---------- reports: extra cards ----------
+  window._plExtraCard = function(cogs,exp,pur){
+    var cur=getCur();
+    return '<div class="card"><div class="ct">🧮 Profit breakdown</div>'
+      +'<div style="font-size:12px;line-height:2;">'
+      +'<div style="display:flex;justify-content:space-between;"><span>Cost of goods sold</span><b>'+cur+cogs.toFixed(0)+'</b></div>'
+      +'<div style="display:flex;justify-content:space-between;"><span>Expenses</span><b style="color:var(--RED);">'+cur+exp.toFixed(0)+'</b></div>'
+      +'<div style="display:flex;justify-content:space-between;"><span>Purchases this month</span><b>'+cur+pur.toFixed(0)+'</b></div>'
+      +'</div><div style="font-size:10px;color:var(--TXL);margin-top:4px;">COGS uses each product\'s current purchase price.</div></div>';
+  };
+  window._gstFastCard = function(bs){
+    var cur=getCur(),h='',rates={};
+    bs.forEach(function(b){
+      if(b.gstPct>0){var r=rates[b.gstPct]||(rates[b.gstPct]={base:0,tax:0});r.tax+=(b.gstAmt||0);r.base+=(b.sub||0)-(b.disc||0);}
+    });
+    var keys=Object.keys(rates);
+    if(keys.length){
+      h+='<div class="card"><div class="ct">🧾 GST summary</div><table style="width:100%;font-size:12px;"><tr><th align="left">Rate</th><th align="right">Taxable</th><th align="right">GST</th></tr>'
+        +keys.sort(function(a,b){return a-b;}).map(function(k){return '<tr><td>'+k+'%</td><td align="right">'+cur+rates[k].base.toFixed(0)+'</td><td align="right">'+cur+rates[k].tax.toFixed(0)+'</td></tr>';}).join('')+'</table></div>';
+    }
+    var sold={};
+    bs.forEach(function(b){(b.it||[]).forEach(function(i){sold[i.n]=(sold[i.n]||0)+(i.qt||0);});});
+    var top=Object.keys(sold).sort(function(a,b){return sold[b]-sold[a];}).slice(0,5);
+    var cut=new Date();cut.setDate(cut.getDate()-60);var cs=cut.toISOString().slice(0,10);
+    var recent={};
+    D.bills.forEach(function(b){if(b.dt>=cs)(b.it||[]).forEach(function(i){recent[i.pid]=1;});});
+    var dead=D.prods.filter(function(p){return p.qt>0&&!recent[p.id];}).slice(0,10);
+    h+='<div class="card"><div class="ct">🚀 Fast-moving (top 5)</div>'
+      +(top.length?top.map(function(n){return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;"><span>'+n+'</span><b>'+sold[n]+'</b></div>';}).join(''):'<div style="font-size:12px;color:var(--TXL);">No sales this month</div>')
+      +'</div><div class="card"><div class="ct">🐌 Dead stock (no sale in 60 days)</div>'
+      +(dead.length?dead.map(function(p){return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;"><span>'+p.n+'</span><b>'+p.qt+'</b></div>';}).join(''):'<div style="font-size:12px;color:var(--TXL);">None</div>')+'</div>';
+    return h;
+  };
+
+  // ---------- order list image ----------
+  window.shareOrderJPG = function(){
+    if(!_todayOrders.length){toast('No orders yet');return;}
+    var host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-9999px;top:0;width:420px;background:#fff;';
+    var html=_buildOrderHTML(), m=/<style>([\s\S]*?)<\/style>/.exec(html), b=/<body>([\s\S]*)<\/body>/.exec(html);
+    host.innerHTML='<style>'+(m?m[1]:'')+'</style><div style="background:#fff;">'+(b?b[1]:html)+'</div>';
+    document.body.appendChild(host);
+    toast('⏳ Creating image...');
+    html2canvas(host,{scale:2,backgroundColor:'#ffffff'}).then(function(cv){
+      document.body.removeChild(host);
+      cv.toBlob(function(bl){
+        var f=new File([bl],'order-list.jpg',{type:'image/jpeg'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});}
+        else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='order-list.jpg';a.click();}
+      },'image/jpeg',.92);
+    }).catch(function(){document.body.removeChild(host);toast('⚠️ Could not create image');});
+  };
+
+  // ---------- generic substitutes in out-of-stock modal ----------
+  var _oos=window.showOutOfStockOrder;
+  window.showOutOfStockOrder=function(p){
+    _oos(p);
+    var el=document.getElementById('oosSubs');if(!el)return;
+    var subs=p.cmp?D.prods.filter(function(x){return x.id!==p.id&&x.qt>0&&x.cmp&&x.cmp.toLowerCase()===p.cmp.toLowerCase();}):[];
+    el.innerHTML=subs.length?'<div style="margin:8px 0;padding:8px;background:var(--GRNL,#ecfdf5);border-radius:10px;"><div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">💊 Same composition in stock</div>'
+      +subs.map(function(s){return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:3px 0;"><span>'+s.n+' ('+s.qt+') '+getCur()+s.se+'</span><button class="btn" style="padding:3px 10px;font-size:11px;" onclick="closeP(\'oosOrder\');addByCode(\''+s.id+'\')">Add</button></div>';}).join('')+'</div>':'';
+  };
+
+  // ---------- bill view / return modal ----------
+  function ensureModal(id,title){
+    var el=document.getElementById('mo-'+id);
+    if(el)return el;
+    el=document.createElement('div');el.className='mo';el.id='mo-'+id;
+    el.innerHTML='<div class="mc"><div class="mh"><div class="mt">'+title+'</div><button class="mx" onclick="closeP(\''+id+'\')">✕</button></div><div id="'+id+'Body"></div></div>';
+    document.body.appendChild(el);
+    return el;
+  }
+  var _viewBill=null;
+  window._showBillDetail=function(b){
+    _viewBill=b;ensureModal('billView','🧾 Bill details');
+    var cur=getCur();
+    var rows=(b.it||[]).map(function(i,ix){
+      var rq=0;(b.rets||[]).forEach(function(r){r.items.forEach(function(ri){if(ri.pid===i.pid)rq+=ri.qt;});});
+      var left=_rnd((i.qt||0)-rq);
+      return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--BD);">'
+        +'<div style="flex:1;"><b>'+i.n+'</b><div style="font-size:10.5px;color:var(--TXL);">'+i.qt+(i.unit?' '+i.unit:'')+' × '+cur+i.pr+(rq?' · returned '+rq:'')+'</div></div>'
+        +(left>0?'<input type="number" min="0" max="'+left+'" step="any" placeholder="Ret" data-ix="'+ix+'" class="fi retq" style="width:64px;padding:5px;text-align:center;">':'<span style="font-size:10px;color:var(--TXL);">all returned</span>')
+        +'</div>';
+    }).join('');
+    document.getElementById('billViewBody').innerHTML=
+      '<div style="font-size:13px;font-weight:700;">'+(b.cn||'Customer')+(b.cp?' · '+b.cp:'')+'</div>'
+      +'<div style="font-size:11px;color:var(--TXL);margin-bottom:6px;">'+b.id+' · '+b.dt+' · '+b.pay+'</div>'
+      +rows
+      +'<div style="text-align:right;font-size:14px;font-weight:800;margin:8px 0;color:var(--P);">Total '+cur+b.tot.toFixed(0)+(b.retAmt?'<div style="font-size:11px;color:var(--ORG);">Returned −'+cur+b.retAmt.toFixed(0)+'</div>':'')+'</div>'
+      +'<button class="btn" style="width:100%;margin-bottom:6px;background:var(--ORGL);color:var(--ORG);" onclick="doBillReturn()">↩️ Return selected items</button>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:6px;">'
+      +'<button class="btn" onclick="billViewWA()">WhatsApp</button><button class="btn" onclick="billViewPrint()">Print</button><button class="btn" onclick="billViewImg()">Image</button></div>'
+      +'<button class="btn" style="width:100%;background:var(--REDL);color:var(--RED);" onclick="billViewDelete()">🗑 Delete bill</button>';
+    openP('billView');
+  };
+  window.billViewWA=function(){
+    var b=_viewBill;if(!b)return;
+    var ph=(b.cp||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;
+    window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(buildBillText(b)),'_blank');
+  };
+  function billHtml(b){
+    var cur=getCur();
+    return '<div style="font-family:Arial,sans-serif;width:300px;padding:12px;background:#fff;color:#000;font-size:12px;">'
+      +'<div style="text-align:center;font-weight:800;font-size:15px;">'+getShopName()+'</div>'
+      +'<div style="text-align:center;font-size:10px;">'+(getShopAddr1()||'')+' '+(getShopAddr2()||'')+'</div><hr>'
+      +'<div>Bill: '+b.id+' · '+b.dt+'</div><div>'+(b.cn||'')+' '+(b.cp||'')+'</div><hr>'
+      +(b.it||[]).map(function(i){return '<div style="display:flex;justify-content:space-between;"><span>'+i.n+' '+i.qt+'×'+i.pr+'</span><span>'+cur+(i.qt*i.pr).toFixed(1)+'</span></div>';}).join('')
+      +'<hr>'+(b.disc>0?'<div>Discount: -'+cur+b.disc.toFixed(1)+'</div>':'')+(b.gstPct>0?'<div>GST '+b.gstPct+'%: '+cur+(b.gstAmt||0).toFixed(1)+'</div>':'')
+      +(b.retAmt?'<div>Returned: -'+cur+b.retAmt.toFixed(1)+'</div>':'')
+      +'<div style="font-weight:800;font-size:14px;">Total: '+cur+_net(b).toFixed(1)+'</div></div>';
+  }
+  window.billViewPrint=function(){if(_viewBill)printViaIframe(billHtml(_viewBill));};
+  window.billViewImg=function(){
+    if(!_viewBill)return;
+    var host=document.createElement('div');host.style.cssText='position:fixed;left:-9999px;top:0;';host.innerHTML=billHtml(_viewBill);document.body.appendChild(host);
+    html2canvas(host,{scale:2,backgroundColor:'#fff'}).then(function(cv){
+      document.body.removeChild(host);
+      cv.toBlob(function(bl){
+        var f=new File([bl],_viewBill.id+'.jpg',{type:'image/jpeg'});
+        if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});
+        else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=_viewBill.id+'.jpg';a.click();}
+      },'image/jpeg',.92);
+    }).catch(function(){document.body.removeChild(host);toast('⚠️ Could not create image');});
+  };
+  window.billViewDelete=function(){
+    var b=_viewBill;if(!b)return;
+    _showConfirm('Delete bill '+b.id+'? Stock will NOT be restored automatically.',function(){
+      D.bills=D.bills.filter(function(x){return x.id!==b.id;});
+      act('🗑','Bill deleted: '+b.id);saveD();closeP('billView');renderBillHistory();try{renderDash();}catch(e){}
+    });
+  };
+  window.doBillReturn=function(){
+    var b=_viewBill;if(!b)return;
+    var items=[],amt=0,k=b.sub>0?b.tot/b.sub:1;
+    document.querySelectorAll('#billViewBody .retq').forEach(function(inp){
+      var q=_rnd(inp.value);if(!q||q<=0)return;
+      var i=b.it[+inp.dataset.ix],max=parseFloat(inp.max);
+      if(q>max)q=max;
+      items.push({pid:i.pid,qt:q});amt+=q*i.pr*k;
+      var p=D.prods.find(function(x){return x.id===i.pid;});if(p){try{_retToBatches(p,i,q);}catch(e){}p.qt=_rnd(p.qt+q);}
+    });
+    if(!items.length){toast('⚠️ Enter a return quantity');return;}
+    amt=Math.round(amt*100)/100;
+    b.rets=b.rets||[];b.rets.push({dt:today(),items:items,amt:amt});
+    b.retAmt=(b.retAmt||0)+amt;
+    if(b.pay==='credit'){
+      var d=(D.dues||[]).find(function(x){return x.billId===b.id;});
+      if(d){d.payments=d.payments||[];d.payments.push({id:uid(),amt:Math.min(amt,getDueBalance(d)),dt:today(),note:'Sales return'});}
+    }
+    act('↩️','Return '+b.id+' '+getCur()+amt.toFixed(0));
+    saveD();closeP('billView');renderBillHistory();try{renderDash();}catch(e){}
+    toast('✅ Return saved. Refund '+getCur()+amt.toFixed(0));
+  };
+
+  // ---------- expiry alert ----------
+  window.openExpiry=function(days){
+    ensureModal('expiry','⏰ Expiry alert');
+    var now=new Date(),lim=new Date();lim.setDate(lim.getDate()+days);
+    var list=D.prods.filter(function(p){return p.ex&&p.qt>0;}).map(function(p){
+      var s=String(p.ex).length===7?p.ex+'-28':p.ex;var d=new Date(s);return {p:p,d:d};
+    }).filter(function(x){return !isNaN(x.d)&&x.d<=lim;}).sort(function(a,b){return a.d-b.d;});
+    window._expList=list;
+    var tabs=[30,60,90].map(function(n){return '<button class="btn" style="padding:4px 10px;font-size:11px;'+(n===days?'':'opacity:.5;')+'" onclick="openExpiry('+n+')">'+n+'d</button>';}).join(' ');
+    document.getElementById('expiryBody').innerHTML='<div style="margin-bottom:8px;">'+tabs+'</div>'
+      +(list.length?list.map(function(x){
+        var exp=x.d<now;
+        return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--BD);"><span><b>'+x.p.n+'</b><br><span style="font-size:10.5px;color:var(--TXL);">'+(x.p.co||'')+' · qty '+x.p.qt+'</span></span><span style="color:'+(exp?'var(--RED)':'var(--ORG)')+';font-weight:700;">'+(exp?'EXPIRED ':'')+x.p.ex+'</span></div>';
+      }).join(''):'<div style="text-align:center;color:var(--TXL);padding:14px;">Nothing expiring in '+days+' days 🎉</div>')
+      +(list.length?'<button class="btn" style="width:100%;margin-top:8px;" onclick="shareExpiry()">📤 Share return list (WhatsApp)</button>':'');
+    openP('expiry');
+  };
+  window.shareExpiry=function(){
+    var g={};(window._expList||[]).forEach(function(x){var c=x.p.co||'Other';(g[c]=g[c]||[]).push(x.p.n+' — qty '+x.p.qt+' — exp '+x.p.ex);});
+    var txt='*Expiry return list — '+getShopName()+'*\n';
+    Object.keys(g).forEach(function(c){txt+='\n*'+c+'*\n'+g[c].map(function(l){return '• '+l;}).join('\n')+'\n';});
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  };
+
+  // ---------- PWA install + service worker ----------
+  var _dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();_dp=e;
+    try{if(localStorage.getItem('pwaDismissed'))return;}catch(_){}
+    var b=document.getElementById('pwaBanner');if(b)b.style.display='flex';
+  });
+  window.installPWA=function(){
+    if(!_dp)return;_dp.prompt();_dp.userChoice.finally(function(){_dp=null;dismissPWA(true);});
+  };
+  window.dismissPWA=function(){
+    var b=document.getElementById('pwaBanner');if(b)b.style.display='none';
+    try{localStorage.setItem('pwaDismissed','1');}catch(_){}
+  };
+  window.dismissIOS=function(){
+    var b=document.getElementById('iosBanner');if(b)b.style.display='none';
+    try{localStorage.setItem('iosDismissed','1');}catch(_){}
+  };
+  try{
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+    if(ios&&!sa&&!localStorage.getItem('iosDismissed')){var ib=document.getElementById('iosBanner');if(ib)ib.style.display='flex';}
+  }catch(_){}
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
+  }
+
+  // ---------- PIN lock / staff mode ----------
+  function sha(s){
+    if(window.crypto&&crypto.subtle){
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('ubp:'+s)).then(function(b){
+        return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+      });
+    }
+    var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('f'+h);
+  }
+  var BLOCK={dash2:1,rep:1,set:1};
+  var _goP=window.goP;
+  window.goP=function(nm,btn){
+    if(document.body.classList.contains('staff')&&BLOCK[nm]){toast('🔒 Owner only');return;}
+    return _goP(nm,btn);
+  };
+  function lockScreen(){
+    var h;try{h=localStorage.getItem('appPinHash');}catch(_){}
+    if(!h)return;
+    var ov=document.createElement('div');ov.id='lockOv';
+    ov.innerHTML='<div class="lk"><div style="font-size:30px;">🔒</div><div style="font-weight:800;margin:6px 0 12px;">Enter PIN</div>'
+      +'<input id="lockPin" class="fi" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'
+      +'<div id="lockErr" style="color:#dc2626;font-size:12px;min-height:18px;margin:6px 0;"></div>'
+      +'<button class="btn" style="width:100%;margin-bottom:6px;" id="lockOk">Unlock (Owner)</button>'
+      +'<button class="btn" style="width:100%;background:var(--BG);color:var(--TX);" id="lockStaff">Continue as staff</button></div>';
+    document.body.appendChild(ov);
+    document.getElementById('lockOk').onclick=function(){
+      sha(document.getElementById('lockPin').value).then(function(x){
+        if(x===h){document.body.classList.remove('staff');ov.remove();}
+        else document.getElementById('lockErr').textContent='Wrong PIN';
+      });
+    };
+    document.getElementById('lockStaff').onclick=function(){document.body.classList.add('staff');ov.remove();
+      var hb=document.getElementById('nb-dash');if(hb)_goP('dash',hb);};
+  }
+  window.setAppPin=function(){
+    var v=(document.getElementById('newPin')||{}).value||'';
+    if(!/^\d{4}$/.test(v)){toast('⚠️ PIN must be 4 digits');return;}
+    sha(v).then(function(x){try{localStorage.setItem('appPinHash',x);}catch(_){}toast('✅ PIN set');document.getElementById('newPin').value='';});
+  };
+  window.removeAppPin=function(){try{localStorage.removeItem('appPinHash');}catch(_){}toast('PIN removed');};
+  function addPinCard(){
+    var s=document.getElementById('pg-set');if(!s||document.getElementById('pinCard'))return;
+    var c=document.createElement('div');c.className='card';c.id='pinCard';
+    c.innerHTML='<div class="ct">🔒 PIN lock &amp; staff mode</div>'
+      +'<div style="font-size:11.5px;color:var(--TXL);margin-bottom:6px;">With a PIN set, the app asks for it on launch. Staff mode hides sales, reports, settings and purchase prices.</div>'
+      +'<div style="display:flex;gap:6px;"><input class="fi" id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN"><button class="btn" onclick="setAppPin()">Set</button><button class="btn" style="background:var(--REDL);color:var(--RED);" onclick="removeAppPin()">Remove</button></div>';
+    s.insertBefore(c,s.firstChild);
+  }
+  // staff mode: hide purchase price & margin, expense card, stock-value cards
+  var st=document.createElement('style');
+  st.textContent='body.staff #pPu,body.staff [for="pPu"],body.staff #pMarginInfo,body.staff #expCard{display:none!important;}';
+  document.head.appendChild(st);
+  document.addEventListener('DOMContentLoaded',function(){addPinCard();});
+  if(document.readyState!=='loading'){addPinCard();}
+  lockScreen();
+})();
+
+</script>
+<script>
+// ═══════════ Batch-wise stock with FEFO (First Expiry, First Out) ═══════════
+(function(){
+  'use strict';
+  function key(b){return (b.ex||'9999-99')+'|'+(b.b||'');}
+  function fefo(list){return list.slice().sort(function(a,b){return key(a)<key(b)?-1:key(a)>key(b)?1:0;});}
+  function sum(p){return _rnd((p.batches||[]).reduce(function(s,b){return s+(b.qt||0);},0));}
+  function addTo(p,b,ex,q){
+    b=b||'';ex=ex||'';
+    var f=p.batches.find(function(x){return (x.b||'')===b&&(x.ex||'')===ex;});
+    if(f)f.qt=_rnd(f.qt+q);else p.batches.push({b:b,ex:ex,qt:_rnd(q)});
+  }
+  function takeFefo(p,q){
+    var out=[];
+    fefo(p.batches).forEach(function(x){
+      if(q<=0)return;
+      var t=Math.min(x.qt,q);if(t<=0)return;
+      x.qt=_rnd(x.qt-t);q=_rnd(q-t);out.push({b:x.b||'',ex:x.ex||'',qt:t});
+    });
+    return out;
+  }
+  function tidy(p){
+    p.batches=p.batches.filter(function(x){return x.qt>0;});
+    var s=fefo(p.batches);
+    if(s.length){p.ex=s[0].ex;p.batch=s[0].b;}
+    p._exShown=p.ex||'';p._bShown=p.batch||'';
+  }
+  // Keep p.batches consistent with p.qt after any stock change made elsewhere in the app
+  var _keep=null;
+  window._syncBatches=function(p){
+    if(!Array.isArray(p.batches)&&_keep&&_keep.id===p.id&&Array.isArray(_keep.batches)){
+      p.batches=_keep.batches;p._exShown=_keep._exShown;p._bShown=_keep._bShown;
+    }
+    if(!Array.isArray(p.batches)){
+      p.batches=p.qt>0?[{b:p.batch||'',ex:p.ex||'',qt:_rnd(p.qt)}]:[];
+      tidy(p);return;
+    }
+    var tgt=p._inB||{b:p.batch||'',ex:p.ex||''};
+    var diff=_rnd(p.qt-sum(p));
+    var renamed=(p.batch||'')!==(p._bShown||'')||(p.ex||'')!==(p._exShown||'');
+    if(!p._inB&&renamed&&diff===0){
+      // Same quantity, new batch/expiry typed in the form: correct the batch that was shown
+      var sh=p.batches.find(function(x){return (x.b||'')===(p._bShown||'')&&(x.ex||'')===(p._exShown||'');});
+      if(sh){var q=sh.qt;p.batches.splice(p.batches.indexOf(sh),1);addTo(p,p.batch,p.ex,q);}
+    }
+    if(diff>0)addTo(p,tgt.b,tgt.ex,diff);
+    else if(diff<0)takeFefo(p,-diff);
+    delete p._inB;
+    tidy(p);
+  };
+  window._syncAllBatches=function(){try{D.prods.forEach(_syncBatches);}catch(e){}};
+
+  // Sale: take stock from the earliest-expiry batches and record where it came from
+  window._fefoTake=function(p,it){
+    _syncBatches(p);
+    var al=takeFefo(p,Math.min(it.qt,sum(p)));
+    it.alloc=al;
+    if(al.length){it.batch=al[0].b;it.ex=al[0].ex;}
+    tidy(p);
+  };
+  // Return: put stock back into the batches it was sold from
+  window._retToBatches=function(p,it,q){
+    _syncBatches(p);
+    var left=q;
+    (it.alloc||[]).slice().reverse().forEach(function(a){
+      if(left<=0)return;
+      var t=Math.min(a.qt-(a.ret||0),left);if(t<=0)return;
+      a.ret=_rnd((a.ret||0)+t);addTo(p,a.b,a.ex,t);left=_rnd(left-t);
+    });
+    if(left>0)addTo(p,it.batch||p.batch,it.ex||p.ex,left);
+    tidy(p);
+  };
+
+  // saveD: reconcile batches before every save
+  var _save=window.saveD;
+  window.saveD=saveD=function(){_syncAllBatches();return _save.apply(this,arguments);};
+
+  // Product edit form keeps the existing batches (saveProd rebuilds the object)
+  var _saveProd=window.saveProd;
+  window.saveProd=saveProd=function(){
+    var old=eProd?D.prods.find(function(x){return x.id===eProd;}):null;
+    _keep=old?{id:old.id,batches:old.batches,_exShown:old._exShown,_bShown:old._bShown}:null;
+    try{return _saveProd.apply(this,arguments);}finally{_keep=null;}
+  };
+
+  // Batch list inside the product form
+  window.renderBatchList=function(id){
+    var host=document.getElementById('pBatchList');if(!host)return;
+    var p=id&&D.prods.find(function(x){return x.id===id;});
+    if(!p){host.innerHTML='';return;}
+    _syncBatches(p);
+    var now=new Date().toISOString().slice(0,7);
+    host.innerHTML=p.batches.length?'<div style="background:var(--BG);border:1px solid var(--BD);border-radius:10px;padding:8px;margin-bottom:8px;">'
+      +'<div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">📦 Batches in stock (sold first → last)</div>'
+      +fefo(p.batches).map(function(b,i){
+        var exp=b.ex&&b.ex.slice(0,7)<now;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 0;border-top:'+(i?'1px solid var(--BD)':'0')+';">'
+          +'<span>'+(i===0?'▶ ':'')+'<b>'+(b.b||'No batch')+'</b> · exp <span style="color:'+(exp?'var(--RED)':'inherit')+';">'+(b.ex||'—')+'</span></span>'
+          +'<span><b>'+b.qt+'</b> <button style="border:none;background:var(--REDL);color:var(--RED);border-radius:6px;padding:2px 7px;margin-left:4px;cursor:pointer;" onclick="removeBatch(\''+p.id+'\','+i+')">✕</button></span></div>';
+      }).join('')+'<div style="font-size:10px;color:var(--TXL);margin-top:4px;">To add a new batch, use Purchase (📥) with its batch and expiry.</div></div>':'';
+  };
+  window.removeBatch=function(id,ix){
+    var p=D.prods.find(function(x){return x.id===id;});if(!p)return;
+    var b=fefo(p.batches)[ix];if(!b)return;
+    _showConfirm('Remove batch '+(b.b||'(no batch)')+' ('+b.qt+') from stock? Use this for expired or damaged stock.',function(){
+      p.batches.splice(p.batches.indexOf(b),1);
+      p.qt=sum(p);tidy(p);
+      act('🗑','Batch removed: '+p.n+' '+(b.b||'')+' ×'+b.qt);
+      _save();renderBatchList(id);
+      var q=document.getElementById('pQt');if(q)q.value=p.qt;
+      var e=document.getElementById('pEx');if(e)e.value=p.ex||'';
+      var bb=document.getElementById('pBatch');if(bb)bb.value=p.batch||'';
+      try{renderInv();}catch(e){}
+    });
+  };
+  var _eProdFn=window.eProdFn;
+  window.eProdFn=eProdFn=function(id){
+    var p=D.prods.find(function(x){return x.id===id;});if(p)_syncBatches(p);
+    var r=_eProdFn.apply(this,arguments);renderBatchList(id);return r;
+  };
+  var _clear=window.clearProdForm;
+  window.clearProdForm=clearProdForm=function(){var r=_clear.apply(this,arguments);var h=document.getElementById('pBatchList');if(h)h.innerHTML='';return r;};
+
+  // Purchase: new stock goes into the batch/expiry typed in the purchase form
+  var _savePur=window.savePur;
+  window.savePur=savePur=function(){
+    var pid=document.getElementById('purProd').value,p=D.prods.find(function(x){return x.id===pid;});
+    var b=((document.getElementById('purBatch')||{}).value||'').trim(),ex=(document.getElementById('purEx')||{}).value||'';
+    var n=D.purs.length;
+    if(p){_syncBatches(p);p._inB={b:b||(ex?'':p.batch||''),ex:ex||(b?'':p.ex||'')};}
+    var r=_savePur.apply(this,arguments);
+    if(D.purs.length>n){var pu=D.purs[D.purs.length-1];pu.batch=b;pu.ex=ex;_save();}
+    else if(p)delete p._inB;
+    ['purBatch','purEx'].forEach(function(i){var el=document.getElementById(i);if(el)el.value='';});
+    return r;
+  };
+
+  // Expiry alert works per batch
+  window.openExpiry=function(days){
+    var el=document.getElementById('mo-expiry');
+    if(!el){el=document.createElement('div');el.className='mo';el.id='mo-expiry';
+      el.innerHTML='<div class="mc"><div class="mh"><div class="mt">⏰ Expiry alert</div><button class="mx" onclick="closeP(\'expiry\')">✕</button></div><div id="expiryBody"></div></div>';
+      document.body.appendChild(el);}
+    _syncAllBatches();
+    var now=new Date(),lim=new Date();lim.setDate(lim.getDate()+days);
+    var list=[];
+    D.prods.forEach(function(p){(p.batches||[]).forEach(function(b){
+      if(!b.ex||!(b.qt>0))return;
+      var d=new Date(String(b.ex).length===7?b.ex+'-28':b.ex);
+      if(!isNaN(d)&&d<=lim)list.push({p:p,b:b,d:d});
+    });});
+    list.sort(function(a,b){return a.d-b.d;});
+    window._expList=list;
+    var tabs=[30,60,90].map(function(n){return '<button class="btn" style="padding:4px 10px;font-size:11px;'+(n===days?'':'opacity:.5;')+'" onclick="openExpiry('+n+')">'+n+'d</button>';}).join(' ');
+    var cur=getCur(),val=list.reduce(function(s,x){return s+(x.p.pu||0)*x.b.qt;},0);
+    document.getElementById('expiryBody').innerHTML='<div style="margin-bottom:8px;">'+tabs+'</div>'
+      +(list.length?'<div style="font-size:11.5px;color:var(--TXL);margin-bottom:6px;">'+list.length+' batches · stock value '+cur+val.toFixed(0)+'</div>'+list.map(function(x){
+        var exp=x.d<now;
+        return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--BD);"><span><b>'+x.p.n+'</b><br><span style="font-size:10.5px;color:var(--TXL);">'+(x.p.co||'')+' · batch '+(x.b.b||'—')+' · qty '+x.b.qt+'</span></span><span style="color:'+(exp?'var(--RED)':'var(--ORG)')+';font-weight:700;">'+(exp?'EXPIRED ':'')+x.b.ex+'</span></div>';
+      }).join(''):'<div style="text-align:center;color:var(--TXL);padding:14px;">Nothing expiring in '+days+' days 🎉</div>')
+      +(list.length?'<button class="btn" style="width:100%;margin-top:8px;" onclick="shareExpiry()">📤 Share return list (WhatsApp)</button>':'');
+    openP('expiry');
+  };
+  window.shareExpiry=function(){
+    var g={};(window._expList||[]).forEach(function(x){var c=x.p.co||'Other';(g[c]=g[c]||[]).push(x.p.n+' — batch '+(x.b.b||'-')+' — qty '+x.b.qt+' — exp '+x.b.ex);});
+    var txt='*Expiry return list — '+getShopName()+'*\n';
+    Object.keys(g).forEach(function(c){txt+='\n*'+c+'*\n'+g[c].map(function(l){return '• '+l;}).join('\n')+'\n';});
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  };
+
+  // One-time migration of existing products
+  _syncAllBatches();
+})();
+
+</script>
+</body>
+</html>
